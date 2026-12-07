@@ -136,16 +136,20 @@ const RoomInterior = memo(({ label, showRoom, onReady, isExiting }) => {
         }
     }, [showRoom, label, onReady]);
 
+    const isDreamGarage = label === 'DREAM GARAGE';
+
     return (
         <group position={[0, -0.149, 0]}>
-            {/* === CORRIDOR (The "Mini-Corridor" Transition) === */}
-            {/* Left wall */}
-            <mesh
-                position={[-corridorWidth / 2, 0, -halfDepth]}
-                rotation={[0, Math.PI / 2, 0]}
-                geometry={geometries.corridorSideWall}
-                material={materials.corridorWallL}
-            />
+            {/* === CORRIDOR (The "Mini-Corridor" Transition — skipped for Dream Garage so it joins the door directly) === */}
+            {!isDreamGarage && (
+                <>
+                    {/* Left wall */}
+                    <mesh
+                        position={[-corridorWidth / 2, 0, -halfDepth]}
+                        rotation={[0, Math.PI / 2, 0]}
+                        geometry={geometries.corridorSideWall}
+                        material={materials.corridorWallL}
+                    />
 
             {/* Right wall */}
             <mesh
@@ -187,13 +191,15 @@ const RoomInterior = memo(({ label, showRoom, onReady, isExiting }) => {
                 material={materials.bbRight}
             />
 
-            {/* === THRESHOLD (End of Mini-Corridor) === */}
-            <mesh
-                position={[0, -corridorHeight / 2 + 0.005, -corridorDepth]}
-                rotation={[-Math.PI / 2, 0, 0]}
-                geometry={geometries.threshold}
-                material={materials.threshold}
-            />
+                    {/* === THRESHOLD (End of Mini-Corridor) === */}
+                    <mesh
+                        position={[0, -corridorHeight / 2 + 0.005, -corridorDepth]}
+                        rotation={[-Math.PI / 2, 0, 0]}
+                        geometry={geometries.threshold}
+                        material={materials.threshold}
+                    />
+                </>
+            )}
 
             {/* === ROOM CONTENT === */}
             {showRoom && (
@@ -232,8 +238,8 @@ const RoomInterior = memo(({ label, showRoom, onReady, isExiting }) => {
                             </Suspense>
                         </group>
                     ) : label === 'DREAM GARAGE' ? (
-                        // === DREAM GARAGE ROOM ===
-                        <group position={[0, -0.5, -corridorDepth]}>
+                        // === DREAM GARAGE ROOM (joined directly to door threshold) ===
+                        <group position={[0, -0.5, 0]}>
                             <Suspense fallback={null}>
                                 <DreamGarageRoom showRoom={showRoom} onReady={onReady} isExiting={isExiting} />
                             </Suspense>

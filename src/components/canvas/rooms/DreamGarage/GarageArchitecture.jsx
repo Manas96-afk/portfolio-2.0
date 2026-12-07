@@ -175,17 +175,17 @@ const GarageArchitecture = memo(({ isWarmup, activeWingLabel, closeFrontDoor = f
     const { geometries, materials } = useMemo(() => {
         // Custom floor/ceiling polygon that joins flush at the gate (z=0) and angles the front-left edge
         // cleanly outside the corridor's 24.2-deg sawtooth wall so nothing ever pokes into the corridor.
+        const frontLeftDz = 10.5;
         const roomShape = new THREE.Shape();
         roomShape.moveTo(-1.2, 0);
         roomShape.lineTo(width / 2, 0);
         roomShape.lineTo(width / 2, depth);
         roomShape.lineTo(-width / 2, depth);
-        roomShape.lineTo(-width / 2, 8.8);
+        roomShape.lineTo(-width / 2, frontLeftDz);
         roomShape.closePath();
 
-        const leftWallLen = depth - 8.8;
+        const leftWallLen = depth - frontLeftDz;
         const frontLeftDx = width / 2 - 1.2; // 17.8
-        const frontLeftDz = 8.8;
         const frontLeftLen = Math.hypot(frontLeftDx, frontLeftDz);
         const frontLeftAngle = Math.atan2(frontLeftDz, frontLeftDx);
 
@@ -198,6 +198,7 @@ const GarageArchitecture = memo(({ isWarmup, activeWingLabel, closeFrontDoor = f
             centerLine: new THREE.PlaneGeometry(0.05, depth - 2),
             bannerStripe: new THREE.PlaneGeometry(24, 0.24),
             leftWallLen,
+            frontLeftDz,
             frontLeftLen,
             frontLeftAngle,
             frontLeftMidX: -(1.2 + width / 2) / 2,
@@ -293,7 +294,7 @@ const GarageArchitecture = memo(({ isWarmup, activeWingLabel, closeFrontDoor = f
 
             {/* Left & Right walls */}
             <mesh
-                position={[-width / 2, roomCenterY, -8.8 - geometries.leftWallLen / 2]}
+                position={[-width / 2, roomCenterY, -geometries.frontLeftDz - geometries.leftWallLen / 2]}
                 rotation={[0, Math.PI / 2, 0]}
                 geometry={geometries.leftWall}
                 material={materials.wall}
