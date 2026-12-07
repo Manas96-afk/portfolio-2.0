@@ -233,9 +233,9 @@ const AsyncCarLoader = memo(({ car, bayIndex = 0, isRunning, isSelected, onInspe
     useEffect(() => {
         if (glbUrl) return;
         let cancelled = false;
-        // Stagger each bay individually (front rows first) so live CDN & GLB decoding stay smooth
-        const rowDelay = (bayIndex % 4) * 320;
-        const sideOffset = bayIndex >= 4 ? 160 : 0;
+        // Light micro-stagger (0–210ms total) so all 8 cars begin downloading immediately on entry
+        const rowDelay = (bayIndex % 4) * 60;
+        const sideOffset = bayIndex >= 4 ? 30 : 0;
         const delayMs = rowDelay + sideOffset;
         const timer = setTimeout(() => {
             resolveCarGlbUrl(car.glbFile).then((url) => {

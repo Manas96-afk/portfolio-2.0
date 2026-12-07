@@ -13,6 +13,7 @@ import {
     GARAGE_DIMS,
     getCachedGlbUrl,
     getCachedSoundUrl,
+    resolveCarGlbUrl,
     resolveCarSoundUrl,
 } from './carCatalog';
 
@@ -32,7 +33,6 @@ const DreamGarageRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
 
     // Camera navigation refs
     const [frontDoorClosed, setFrontDoorClosed] = useState(false);
-    const [carsReadyToLoad, setCarsReadyToLoad] = useState(false);
     const cameraControlReady = useRef(false);
     const targetAisleZ = useRef(-1.5);
     const currentLookAt = useRef(new THREE.Vector3());
@@ -85,7 +85,7 @@ const DreamGarageRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
         }
     }, [showRoom, onReady]);
 
-    // Enable camera control smoothly right as DoorSection fly-through finishes, then start car decoding after settle
+    // Enable camera control smoothly right as DoorSection fly-through finishes
     useEffect(() => {
         if (!showRoom || isWarmup || isExiting) {
             cameraControlReady.current = false;
@@ -96,23 +96,24 @@ const DreamGarageRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
             cameraControlReady.current = true;
             setFrontDoorClosed(true);
         }, 1000);
-        const carTimer = setTimeout(() => {
-            setCarsReadyToLoad(true);
-        }, 1450);
         return () => {
             clearTimeout(camTimer);
-            clearTimeout(carTimer);
         };
     }, [showRoom, isWarmup, isExiting]);
 
-    // Preload active wing's engine sound URLs so START ENGINE plays synchronously with zero delay
+    // Immediately preload active wing's GLB models & engine sounds as soon as room mounts (during door open)
     useEffect(() => {
-        if (!carsReadyToLoad || isWarmup || isExiting) return;
+        if (!showRoom || isWarmup || isExiting) return;
         const activeCars = CAR_CATALOG.filter((c) => c.lineup === activeWing);
         activeCars.forEach((car) => {
+            resolveCarGlbUrl(car.glbFile)
+                .then((url) => {
+                    if (url) useGLTF.preload(url);
+                })
+                .catch(() => {});
             resolveCarSoundUrl(car.soundKey).catch(() => {});
         });
-    }, [carsReadyToLoad, activeWing, isWarmup, isExiting]);
+    }, [showRoom, activeWing, isWarmup, isExiting]);
 
     // Wheel, touch, and keyboard navigation down the garage aisle
     useEffect(() => {
@@ -336,7 +337,7 @@ const DreamGarageRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
                             bay={bay}
                             car={car}
                             floorY={GARAGE_DIMS.floorY}
-                            isWarmup={isWarmup || !carsReadyToLoad}
+                            isWarmup={isWarmup}
                             isRunning={car ? runningCarId === car.id : false}
                             isSelected={car ? selectedBayInfo?.car?.id === car.id : false}
                             onToggleEngine={handleToggleEngine}
