@@ -17,7 +17,7 @@ import {
     resolveCarSoundUrl,
 } from './carCatalog';
 
-const AISLE_MIN_Z = -25.5;
+const AISLE_MIN_Z = -27.0;
 const AISLE_MAX_Z = -1.50;
 
 const DreamGarageRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {

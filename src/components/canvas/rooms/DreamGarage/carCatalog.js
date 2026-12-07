@@ -20,21 +20,21 @@ const findLoaderBySubstring = (loadersMap, needle) => {
 export const GARAGE_DIMS = {
     width: 38,
     height: 15,
-    depth: 38,
+    depth: 40,
     floorY: -1.25,
 };
 
 export const BAY_POSITIONS = [
     // Left row (front to back)
-    { id: 0, side: 'left', x: -8.8, z: -9.5, rotY: Math.PI * 0.22, pedestalX: -4.5, pedestalZ: -7.2 },
-    { id: 1, side: 'left', x: -8.8, z: -16.5, rotY: Math.PI * 0.22, pedestalX: -4.5, pedestalZ: -14.2 },
-    { id: 2, side: 'left', x: -8.8, z: -23.5, rotY: Math.PI * 0.22, pedestalX: -4.5, pedestalZ: -21.2 },
-    { id: 3, side: 'left', x: -8.8, z: -30.5, rotY: Math.PI * 0.22, pedestalX: -4.5, pedestalZ: -28.2 },
+    { id: 0, side: 'left', x: -8.8, z: -11.0, rotY: Math.PI * 0.22, pedestalX: -4.5, pedestalZ: -8.7 },
+    { id: 1, side: 'left', x: -8.8, z: -18.0, rotY: Math.PI * 0.22, pedestalX: -4.5, pedestalZ: -15.7 },
+    { id: 2, side: 'left', x: -8.8, z: -25.0, rotY: Math.PI * 0.22, pedestalX: -4.5, pedestalZ: -22.7 },
+    { id: 3, side: 'left', x: -8.8, z: -32.0, rotY: Math.PI * 0.22, pedestalX: -4.5, pedestalZ: -29.7 },
     // Right row (front to back)
-    { id: 4, side: 'right', x: 8.8, z: -9.5, rotY: -Math.PI * 0.22, pedestalX: 4.5, pedestalZ: -7.2 },
-    { id: 5, side: 'right', x: 8.8, z: -16.5, rotY: -Math.PI * 0.22, pedestalX: 4.5, pedestalZ: -14.2 },
-    { id: 6, side: 'right', x: 8.8, z: -23.5, rotY: -Math.PI * 0.22, pedestalX: 4.5, pedestalZ: -21.2 },
-    { id: 7, side: 'right', x: 8.8, z: -30.5, rotY: -Math.PI * 0.22, pedestalX: 4.5, pedestalZ: -28.2 },
+    { id: 4, side: 'right', x: 8.8, z: -11.0, rotY: -Math.PI * 0.22, pedestalX: 4.5, pedestalZ: -8.7 },
+    { id: 5, side: 'right', x: 8.8, z: -18.0, rotY: -Math.PI * 0.22, pedestalX: 4.5, pedestalZ: -15.7 },
+    { id: 6, side: 'right', x: 8.8, z: -25.0, rotY: -Math.PI * 0.22, pedestalX: 4.5, pedestalZ: -22.7 },
+    { id: 7, side: 'right', x: 8.8, z: -32.0, rotY: -Math.PI * 0.22, pedestalX: 4.5, pedestalZ: -29.7 },
 ];
 
 export const CAR_LINEUPS = [
