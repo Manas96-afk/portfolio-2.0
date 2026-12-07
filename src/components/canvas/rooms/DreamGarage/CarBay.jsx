@@ -8,7 +8,8 @@ import { getCachedGlbUrl, resolveCarGlbUrl } from './carCatalog';
 class ModelErrorBoundary extends Component {
     constructor(props) {
         super(props);
-        this.state = { hasError: false };
+        this.state = { hasError: false, retryCount: 0 };
+        this.retryTimer = null;
     }
 
     static getDerivedStateFromError() {
@@ -17,11 +18,33 @@ class ModelErrorBoundary extends Component {
 
     componentDidCatch(err) {
         console.warn('Car model failed to load:', this.props.carName, err);
+        if (this.state.retryCount < 2) {
+            this.retryTimer = setTimeout(() => {
+                if (this.props.url) {
+                    useGLTF.clear(this.props.url);
+                }
+                this.setState((prev) => ({ hasError: false, retryCount: prev.retryCount + 1 }));
+            }, 1200);
+        }
+    }
+
+    componentWillUnmount() {
+        if (this.retryTimer) clearTimeout(this.retryTimer);
     }
 
     render() {
         if (this.state.hasError) {
-            return <CarPlaceholder label={`${this.props.carName}\n(Unavailable)`} />;
+            return (
+                <group
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        if (this.props.url) useGLTF.clear(this.props.url);
+                        this.setState({ hasError: false, retryCount: 0 });
+                    }}
+                >
+                    <CarPlaceholder label={`${this.props.carName}\n(Tap to Retry)`} />
+                </group>
+            );
         }
         return this.props.children;
     }
@@ -69,9 +92,13 @@ const LoadedCarMesh = memo(({ url, scaleMultiplier = 1, yOffset = 0, rotYOffset 
         const meshBoxes = [];
         const tmpSize = new THREE.Vector3();
         cloned.traverse((child) => {
-            if (child.isSkinnedMesh && child.skeleton) {
-                child.skeleton.update();
-                child.computeBoundingBox();
+            if (child.isSkinnedMesh && child.skeleton && child.geometry?.attributes?.skinIndex) {
+                try {
+                    child.skeleton.update();
+                    child.computeBoundingBox();
+                } catch {
+                    // Fallback to geometry bounding box if skeleton bounds fail
+                }
             }
             if (child.isMesh) {
                 const box = new THREE.Box3().setFromObject(child);
@@ -206,9 +233,9 @@ const AsyncCarLoader = memo(({ car, bayIndex = 0, isRunning, isSelected, onInspe
     useEffect(() => {
         if (glbUrl) return;
         let cancelled = false;
-        // Stagger each bay individually (front rows first) so GLB decoding never blocks a single frame
-        const rowDelay = (bayIndex % 4) * 240;
-        const sideOffset = bayIndex >= 4 ? 120 : 0;
+        // Stagger each bay individually (front rows first) so live CDN & GLB decoding stay smooth
+        const rowDelay = (bayIndex % 4) * 320;
+        const sideOffset = bayIndex >= 4 ? 160 : 0;
         const delayMs = rowDelay + sideOffset;
         const timer = setTimeout(() => {
             resolveCarGlbUrl(car.glbFile).then((url) => {
@@ -230,7 +257,7 @@ const AsyncCarLoader = memo(({ car, bayIndex = 0, isRunning, isSelected, onInspe
     }
 
     return (
-        <ModelErrorBoundary carName={car.name}>
+        <ModelErrorBoundary carName={car.name} url={glbUrl}>
             <Suspense fallback={<CarPlaceholder label={`Loading ${car.name}...`} />}>
                 <LoadedCarMesh
                     url={glbUrl}
