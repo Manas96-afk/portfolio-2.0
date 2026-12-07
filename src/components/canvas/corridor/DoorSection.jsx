@@ -10,6 +10,7 @@ import { useAchievements } from '../../../context/AchievementsContext';
 import { useAudio } from '../../../context/AudioManager';
 import { isTouchDevice } from '../../../utils/deviceDetect';
 import { CORRIDOR_PALETTE } from '../../../config/corridorPalette';
+import { preloadWingAssets } from '../rooms/DreamGarage/carCatalog';
 
 // Constants from CorridorSegment
 const WALL_X_OUTER = 3.5;
@@ -352,6 +353,10 @@ const DoorSection = ({
             // Normal proximity-based tilting
             const distance = Math.abs(camera.position.z - position[2]);
             isNearRef.current = distance < 8;
+
+            if (label === 'DREAM GARAGE' && distance < 22) {
+                preloadWingAssets(0);
+            }
 
             if (distance < TILT_START && distance > TILT_PEAK) {
                 const t = (TILT_START - distance) / (TILT_START - TILT_PEAK);

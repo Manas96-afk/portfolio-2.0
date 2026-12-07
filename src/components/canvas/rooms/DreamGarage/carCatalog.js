@@ -1,3 +1,5 @@
+import { useGLTF } from '@react-three/drei';
+
 // Lazy Vite asset maps for all 23 .glb car models and their .mp3 engine sounds.
 // Non-eager glob ensures models and audio are only fetched when needed.
 const glbLoaders = import.meta.glob('../../models/*.glb', {
@@ -303,4 +305,24 @@ export const resolveCarSoundUrl = async (soundKey) => {
     const url = await loader();
     if (url) soundUrlCache.set(soundKey, url);
     return url;
+};
+
+const preloadedWings = new Set();
+
+export const preloadWingAssets = (wingIndex = 0) => {
+    if (preloadedWings.has(wingIndex)) return;
+    preloadedWings.add(wingIndex);
+
+    const wingCars = CAR_CATALOG.filter((c) => c.lineup === wingIndex);
+    wingCars.forEach((car, idx) => {
+        // Lightly stagger front-to-back so front bays get priority on the network
+        setTimeout(() => {
+            resolveCarGlbUrl(car.glbFile)
+                .then((url) => {
+                    if (url) useGLTF.preload(url);
+                })
+                .catch(() => {});
+            resolveCarSoundUrl(car.soundKey).catch(() => {});
+        }, idx * 50);
+    });
 };

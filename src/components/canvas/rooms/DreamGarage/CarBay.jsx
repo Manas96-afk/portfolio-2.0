@@ -233,9 +233,9 @@ const AsyncCarLoader = memo(({ car, bayIndex = 0, isRunning, isSelected, onInspe
     useEffect(() => {
         if (glbUrl) return;
         let cancelled = false;
-        // Light micro-stagger (0–210ms total) so all 8 cars begin downloading immediately on entry
-        const rowDelay = (bayIndex % 4) * 60;
-        const sideOffset = bayIndex >= 4 ? 30 : 0;
+        // Near-instant mount (0–120ms) since Wing I is preloaded on door approach
+        const rowDelay = (bayIndex % 4) * 35;
+        const sideOffset = bayIndex >= 4 ? 15 : 0;
         const delayMs = rowDelay + sideOffset;
         const timer = setTimeout(() => {
             resolveCarGlbUrl(car.glbFile).then((url) => {
