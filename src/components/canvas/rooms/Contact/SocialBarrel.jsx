@@ -149,7 +149,7 @@ const SocialBarrel = ({ position, rotation = [0, 0, 0], texturePath, label, onCl
                     fontSize={scale[0] * 0.14}
                     font="/fonts/CabinSketch-Bold.ttf"
                     color="#111111"
-                    fillOpacity={paintUniforms ? 0 : 1}
+                    fillOpacity={1}
                     anchorX="center"
                     anchorY="middle"
                 >

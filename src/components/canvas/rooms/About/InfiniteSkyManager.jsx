@@ -897,29 +897,6 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
                         side={THREE.DoubleSide}
                     />
                 </mesh>
-                {/* Big island label (replaces baked "UO" text in the texture) */}
-                <DepthText
-                    position={[0, 1, 0.6]}
-                    fontSize={0.65}
-                    depth={0.1}
-                    color="#1a1a1a"
-                    anchorX="center"
-                    anchorY="middle"
-                    font="/fonts/CabinSketch-Bold.ttf"
-                >
-                    DATA ANALYST
-                </DepthText>
-                {/* Sign text */}
-                <Text
-                    position={[0.1, -0.85, 0.1]}
-                    fontSize={0.4}
-                    color="#1a1a1a"
-                    anchorX="center"
-                    anchorY="middle"
-                    font="/fonts/CabinSketch-Bold.ttf"
-                >
-                    2025
-                </Text>
             </group>
 
             {/* === FREELANCE ISLAND (Right) === */}
@@ -932,29 +909,6 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
                         side={THREE.DoubleSide}
                     />
                 </mesh>
-                {/* Big island label (replaces baked "FREELANCE" text in the texture) */}
-                <DepthText
-                    position={[0, 1, 0.06]}
-                    fontSize={1.1}
-                    depth={0.05}
-                    color="#1a1a1a"
-                    anchorX="center"
-                    anchorY="middle"
-                    font="/fonts/CabinSketch-Bold.ttf"
-                >
-                    EDITOR
-                </DepthText>
-                {/* Sign text */}
-                <Text
-                    position={[0, -0.65, 0.1]}
-                    fontSize={0.5}
-                    color="#1a1a1a"
-                    anchorX="center"
-                    anchorY="middle"
-                    font="/fonts/CabinSketch-Bold.ttf"
-                >
-                    2023
-                </Text>
             </group>
         </group>
     );

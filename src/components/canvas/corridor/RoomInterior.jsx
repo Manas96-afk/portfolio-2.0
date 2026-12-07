@@ -9,6 +9,7 @@ import GalleryRoom from '../rooms/Gallery/GalleryRoom';
 import StudioRoom from '../rooms/Studio/StudioRoom';
 import AboutRoom from '../rooms/About/AboutRoom';
 import ContactRoom from '../rooms/Contact/ContactRoom';
+import DreamGarageRoom from '../rooms/DreamGarage/DreamGarageRoom';
 
 // Room configurations
 const ROOM_CONFIG = {
@@ -25,14 +26,15 @@ const SUBTITLES = {
     'EDITED VIDEOS': 'My video edits & motion work',
     'THE WORKSHOP': 'Skills, tools & dev journey',
     'DEV DIARY': 'My development journey',
-    "LET'S CONNECT": 'Get in touch with me'
+    "LET'S CONNECT": 'Get in touch with me',
+    'DREAM GARAGE': 'Dream machines & automotive collection'
 };
 
 // Naturalny kafelek listwy: 1582x94px przy wysokości 0.15 → ~2.524 units szerokości
 const NATURAL_TILE_W = (1582 / 94) * 0.15;
 
 // Rooms rendered by a dedicated component (all others fall back to the generic shell)
-const CUSTOM_ROOM_LABELS = ['THE GALLERY', 'EDITED VIDEOS', 'THE WORKSHOP', 'THE ABOUT', "LET'S CONNECT"];
+const CUSTOM_ROOM_LABELS = ['THE GALLERY', 'EDITED VIDEOS', 'THE WORKSHOP', 'THE ABOUT', "LET'S CONNECT", 'DREAM GARAGE'];
 
 /**
  * RoomInterior Component
@@ -227,6 +229,13 @@ const RoomInterior = memo(({ label, showRoom, onReady, isExiting }) => {
                         <group position={[0, -0.5, -corridorDepth]}>
                             <Suspense fallback={null}>
                                 <ContactRoom showRoom={showRoom} onReady={onReady} isExiting={isExiting} />
+                            </Suspense>
+                        </group>
+                    ) : label === 'DREAM GARAGE' ? (
+                        // === DREAM GARAGE ROOM ===
+                        <group position={[0, -0.5, -corridorDepth]}>
+                            <Suspense fallback={null}>
+                                <DreamGarageRoom showRoom={showRoom} onReady={onReady} isExiting={isExiting} />
                             </Suspense>
                         </group>
                     ) : (

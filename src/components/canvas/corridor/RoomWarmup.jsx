@@ -6,6 +6,7 @@ import GalleryRoom from '../rooms/Gallery/GalleryRoom';
 import StudioRoom from '../rooms/Studio/StudioRoom';
 import AboutRoom from '../rooms/About/AboutRoom';
 import ContactRoom from '../rooms/Contact/ContactRoom';
+import DreamGarageRoom from '../rooms/DreamGarage/DreamGarageRoom';
 import { isContentDataLoaded } from '../../../hooks/useData';
 
 /**
@@ -104,6 +105,11 @@ const RoomWarmup = ({ onWarmupComplete, isLowTier }) => {
             <Suspense fallback={null}>
                 <group position={[20, 0, -50]}>
                     <ContactRoom showRoom={true} onReady={noop} isExiting={false} isWarmup={true} />
+                </group>
+            </Suspense>
+            <Suspense fallback={null}>
+                <group position={[0, 0, -80]}>
+                    <DreamGarageRoom showRoom={true} onReady={noop} isExiting={false} isWarmup={true} />
                 </group>
             </Suspense>
         </group>

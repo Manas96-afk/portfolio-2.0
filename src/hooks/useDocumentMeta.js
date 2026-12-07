@@ -37,6 +37,11 @@ const ROOM_META = {
         title: 'Contact — Manas Bandhu Portfolio',
         description: 'Get in touch with Manas Bandhu. Find social media links and contact information in this interactive 3D contact room.',
     },
+    'dream-garage': {
+        path: '/dream-garage',
+        title: 'Dream Garage — Manas Bandhu Portfolio',
+        description: 'Step into the Dream Garage — Manas Bandhu\'s interactive 3D showcase of dream machines and automotive inspirations.',
+    },
 };
 
 // Map URL paths back to room IDs for deep linking
@@ -48,6 +53,7 @@ const PATH_TO_ROOM = {
     '/edited-videos': 'studio',
     '/studio': 'studio',    // legacy path (the room is now "Edited Videos")
     '/contact': 'contact',
+    '/dream-garage': 'dream-garage',
 };
 
 /**

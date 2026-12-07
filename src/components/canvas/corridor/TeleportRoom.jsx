@@ -6,10 +6,11 @@ import { useScene } from '../../../context/SceneContext';
 // Calculation: 10 (Start Z) + Relative Z + 2 (Door Offset)
 // Mirrors the single-door layout in CorridorSegment — update both together.
 const DOOR_POSITIONS_Z = {
-    'gallery': -6,   // 10 - 18 + 2   (THE GALLERY)
-    'studio': -22,   // 10 - 34 + 2   (EDITED VIDEOS)
-    'about': -38,    // 10 - 50 + 2   (THE WORKSHOP)
-    'contact': -54,  // 10 - 66 + 2   (LET'S CONNECT)
+    'gallery': -6,        // 10 - 18 + 2   (THE GALLERY)
+    'studio': -22,        // 10 - 34 + 2   (EDITED VIDEOS)
+    'about': -38,         // 10 - 50 + 2   (THE WORKSHOP)
+    'dream-garage': -54,  // 10 - 66 + 2   (DREAM GARAGE)
+    'contact': -70,       // 10 - 82 + 2   (LET'S CONNECT)
 };
 
 /**

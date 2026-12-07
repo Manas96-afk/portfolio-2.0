@@ -34,7 +34,7 @@ const Experience = ({ isLoaded, onSceneReady, performanceTier }) => {
     // Camera control - both scroll and parallax only work after entering.
     // Disable during teleporting to prevent scroll interference
     const { setCameraOverride } = useInfiniteCamera({
-        segmentLength: 80,
+        segmentLength: 96,
         scrollSpeed: 0.025,
         parallaxIntensity: 0.4,
         smoothing: 0.06,

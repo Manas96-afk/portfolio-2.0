@@ -13,6 +13,7 @@ const DOOR_POSITIONS = [
     { z: -32, side: 'right' },
     { z: -48, side: 'left' },
     { z: -62, side: 'right' },
+    { z: -82, side: 'left' },
 ];
 
 /**
@@ -23,7 +24,7 @@ const DOOR_POSITIONS = [
  * Supports: desktop (mouse/wheel) + mobile (touch/gyroscope)
  */
 const useInfiniteCamera = ({
-    segmentLength = 80,
+    segmentLength = 96,
     scrollSpeed = 0.02,
     parallaxIntensity = 0.3,
     smoothing = 0.035, // Lower = longer deceleration, smoother feel

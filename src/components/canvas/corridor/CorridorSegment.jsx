@@ -16,7 +16,8 @@ import CorridorDecorations from './CorridorDecorations';
  * 1. THE GALLERY     → selected projects (clothesline room)
  * 2. EDITED VIDEOS   → video edits (monitor tower room)
  * 3. THE WORKSHOP    → skills, story & journey (sky-flight room)
- * 4. LET'S CONNECT   → socials (seaside room)
+ * 4. DREAM GARAGE    → dream machines & automotive collection
+ * 5. LET'S CONNECT   → socials (seaside room)
  *
  * relativeZ values are mirrored in TeleportRoom's DOOR_POSITIONS_Z —
  * update both together.
@@ -51,10 +52,20 @@ const DOORS = [
         enterDistance: 25 // Enter deep into the room (clouds are far back)
     },
     {
-        key: 'contact',
-        roomId: 'contact',
+        key: 'dream-garage',
+        roomId: 'dream-garage',
         relativeZ: -66,
         side: 'right',
+        label: 'DREAM GARAGE',
+        icon: '⚙',
+        color: '#e8eef5',
+        enterDistance: 6.5
+    },
+    {
+        key: 'contact',
+        roomId: 'contact',
+        relativeZ: -82,
+        side: 'left',
         label: "LET'S CONNECT",
         icon: '✉',
         color: '#f5e6e6'
@@ -67,10 +78,10 @@ const DOORS = [
  * A single repeatable chunk of the infinite corridor.
  * Each segment contains: walls, avatar, hero text, doors, decorations.
  * 
- * Segment length: 80 units
+ * Segment length: 96 units
  * Positioned based on segmentIndex * segmentLength
  */
-const SEGMENT_LENGTH = 80;
+const SEGMENT_LENGTH = 96;
 
 // Sawtooth Geometry Constants (Shared with CorridorWalls logic conceptually)
 const WALL_X_OUTER = 3.5;

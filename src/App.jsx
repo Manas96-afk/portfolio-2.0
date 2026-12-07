@@ -12,6 +12,7 @@ import { SceneProvider, useScene } from './context/SceneContext';
 import NavigationUI from './components/ui/NavigationUI';
 import GlobalOverlay from './components/ui/GlobalOverlay';
 import ScreenReaderOverlay from './components/ui/ScreenReaderOverlay';
+import DreamGarageHUD from './components/canvas/rooms/DreamGarage/DreamGarageHUD';
 import { useDocumentMeta } from './hooks/useDocumentMeta';
 import posthog from 'posthog-js';
 import { loadContentData, preloadBrowserImage } from './hooks/useData';
@@ -217,6 +218,7 @@ function AppContent() {
               <GlobalOverlay />
               <PaperTransition />
               <ScreenReaderOverlay />
+              <DreamGarageHUD />
             </>
           )}
 

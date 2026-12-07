@@ -250,7 +250,7 @@ const ContactRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
 
     const handleMailSelect = () => {
         // Awaryjne przekierowanie mailto:
-        window.location.href = 'mailto:mgamer6900@gmail.com';
+        window.location.href = 'mailto:mbandhu96@gmail.com';
 
         /* 
         setShowSelection(false);
@@ -373,7 +373,7 @@ const ContactRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
             )}
 
             {/* ☁️ CLOUDS */}
-            <GalleryClouds count={45} seed={88} rotationOffset={[0, 1, 0]} />
+            <GalleryClouds count={45} seed={88} rotationOffset={[0, -1, 0]} />
 
             {/* 🌊 OCEAN WAVE LAYERS */}
             <group position={[0, -1, -8]}>
@@ -435,7 +435,7 @@ const ContactRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
                 rotation={[0, -0.3, 0]}
                 texturePath="/textures/contact/beczka.webp"
                 label="INSTAGRAM"
-                onClick={() => window.open('https://www.instagram.com/cnomo_editz', '_blank')}
+                onClick={() => window.open('https://www.instagram.com/manas_1303x/', '_blank')}
                 paintOnBeforeCompile={onBeforeCompile}
                 paintUniforms={uniformsData}
             />

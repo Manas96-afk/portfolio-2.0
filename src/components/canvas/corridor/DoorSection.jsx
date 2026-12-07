@@ -47,6 +47,7 @@ const DOOR_TEXTURES = {
     'THE ABOUT': '/textures/corridor/doors/drzwiabout.webp',
     "LET'S CONNECT": '/textures/corridor/doors/drzwikontakt.webp',
     'THE WORKSHOP': '/textures/corridor/doors/drzwiabout.webp',
+    'DREAM GARAGE': '/textures/corridor/doors/drzwiabout.webp',
 };
 
 // Painted (colored) variants for brush-stroke reveal on hover
@@ -56,6 +57,7 @@ const DOOR_PAINTED_TEXTURES = {
     'THE ABOUT': '/textures/corridor/doors/drzwiabout_painted.webp',
     "LET'S CONNECT": '/textures/corridor/doors/drzwikontakt_painted.webp',
     'THE WORKSHOP': '/textures/corridor/doors/drzwiabout_painted.webp',
+    'DREAM GARAGE': '/textures/corridor/doors/drzwiabout_painted.webp',
 };
 
 
@@ -136,6 +138,7 @@ const DoorSection = ({
         if (label === 'THE ABOUT') return 'about';
         if (label === 'THE WORKSHOP') return 'about';
         if (label === "LET'S CONNECT") return 'contact';
+        if (label === 'DREAM GARAGE') return 'dream-garage';
         return null;
     }, [label, roomId]);
 
@@ -1230,6 +1233,30 @@ const DoorSection = ({
                             >
                                 CONTACT
                             </Text>
+                        )}
+                        {label === 'DREAM GARAGE' && (
+                            <group position={[0, 0, 0.01]}>
+                                <Text
+                                    font="/fonts/CabinSketch-Bold.ttf"
+                                    fontSize={0.24}
+                                    color="#111111"
+                                    anchorX="center"
+                                    anchorY="bottom"
+                                    position={[0, -0.02, 0]}
+                                >
+                                    DREAM
+                                </Text>
+                                <Text
+                                    font="/fonts/CabinSketch-Bold.ttf"
+                                    fontSize={0.23}
+                                    color="#111111"
+                                    anchorX="center"
+                                    anchorY="top"
+                                    position={[0, +0.03, 0]}
+                                >
+                                    GARAGE
+                                </Text>
+                            </group>
                         )}
                     </group>
 

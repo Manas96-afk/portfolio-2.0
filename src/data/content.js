@@ -12,7 +12,7 @@ export const PERSONAL = {
     tagline: 'video editor / motion designer / web developer',
     motto1: 'Crafting high-impact cinematic',
     motto2: 'visual stories & digital experiences',
-    email: 'mgamer6900@gmail.com',
+    email: 'mbandhu96@gmail.com',
     location: 'Jaipur, Rajasthan, India',
     availability: 'AVAILABLE FOR SELECTIVE CREATIVE DIRECTING & DEVELOPMENT',
 };
@@ -223,6 +223,6 @@ export const SOCIALS = [
     { id: 'linkedin', label: 'LINKEDIN', url: 'https://www.linkedin.com/in/manasbandhu' },
     { id: 'github', label: 'GITHUB', url: 'https://github.com/Manas96-afk' },
     { id: 'x', label: 'X / TWITTER', url: 'https://x.com/manas_1303x' },
-    { id: 'instagram', label: 'INSTAGRAM', url: 'https://www.instagram.com/cnomo_editz' },
+    { id: 'instagram', label: 'INSTAGRAM', url: 'https://www.instagram.com/manas_1303x/' },
     { id: 'youtube', label: 'YOUTUBE', url: 'https://www.youtube.com/@cnomo_editz' },
 ];

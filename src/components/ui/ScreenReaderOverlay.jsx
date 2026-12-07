@@ -6,6 +6,7 @@ const NAV_ROOMS = [
     { id: 'about', label: 'The Workshop — My story, skills, and dev journey' },
     { id: 'gallery', label: 'The Gallery — My projects and work' },
     { id: 'studio', label: 'Edited Videos — Video edits and motion work' },
+    { id: 'dream-garage', label: 'Dream Garage — Dream machines and automotive collection' },
     { id: 'contact', label: "Let's Connect — Contact me" },
 ];
 
@@ -14,6 +15,7 @@ const ROOM_NAMES = {
     gallery: 'The Gallery',
     studio: 'Edited Videos',
     contact: "Let's Connect",
+    'dream-garage': 'Dream Garage',
 };
 
 /**
@@ -137,6 +139,12 @@ const ScreenReaderOverlay = () => {
                                         ))}
                                     </ul>
                                 )}
+                            </div>
+                        )}
+                        {currentRoom === 'dream-garage' && (
+                            <div aria-label="Dream Garage room content">
+                                <h3>Dream Garage</h3>
+                                <p>Dream machines and automotive collection — coming soon.</p>
                             </div>
                         )}
 
