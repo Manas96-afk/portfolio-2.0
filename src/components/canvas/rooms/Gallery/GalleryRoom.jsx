@@ -45,7 +45,7 @@ const FALLBACK_PROJECTS = GALLERY_PROJECTS;
 
 // PROJECT_COUNT = number of unique projects (no forced duplicates).
 // The loop feels infinite because the shuffled array wraps seamlessly.
-const GAP = 2.5;
+const GAP = 3.1;
 
 // Seeded random for consistent shuffle across sessions
 function seededRandom(seed) {
@@ -917,10 +917,10 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
 
                     timeline.to(paperRef.current.scale, {
                         // Zoom so the project details are readable on open
-                        // (portrait phones keep a smaller zoom — they fit by width)
-                        x: isMobile ? 1.2 : 1.35,
-                        y: isMobile ? 1.2 : 1.35,
-                        z: isMobile ? 1.2 : 1.35,
+                        // (portrait phones keep a smaller zoom — they fit by width; desktop already has 1.3x card scale)
+                        x: isMobile ? 1.2 : 1.1,
+                        y: isMobile ? 1.2 : 1.1,
+                        z: isMobile ? 1.2 : 1.1,
                         duration: 0.3,
                         ease: 'sine.out'
                     }, '-=0.4');
@@ -1092,9 +1092,11 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
         cardRef.current.rotation.z = wind;
         cardRef.current.rotation.x = 0;
 
-        // Visibility Check (fade out if too far)
+        // Visibility Check (fade out if too far) + responsive card scale across phone, tablet & laptop
         const dist = Math.abs(displayX);
-        const scale = THREE.MathUtils.clamp(1 - (dist / 50), 0.7, 1);
+        const aspect = state.size.width / Math.max(state.size.height, 1);
+        const screenBoost = isMobile || aspect < 0.85 ? 1 : (aspect < 1.25 || state.size.width < 1024 ? 1.12 : 1.3);
+        const scale = THREE.MathUtils.clamp(1 - (dist / 50), 0.7, 1) * screenBoost;
         cardRef.current.scale.setScalar(scale);
     });
 

@@ -409,6 +409,7 @@ const DoorSection = ({
         // e might be null or synthetic from teleport
         e?.stopPropagation?.();
         const isTeleport = e?.isTeleport || false;
+        if (!isTeleport && window.__IS_INSPECTING_FRAME) return;
         if (isAnimating) return;
 
         if (isOpen) {
@@ -893,14 +894,14 @@ const DoorSection = ({
 
     // Handle hover effects
     const handlePointerEnter = () => {
-        if (isOpen || isAnimating) return;
+        if (window.__IS_INSPECTING_FRAME || isOpen || isAnimating) return;
         setIsHovered(true);
         document.body.style.cursor = "pointer";
 
         if (hoverAudioRef.current && !isHovered) {
             const vol = isMuted ? 0 : DOOR_AUDIO_SETTINGS.hoverVolume * globalVolume;
             hoverAudioRef.current.setVolume(vol);
-            
+
             // Only play if AudioContext is already running to avoid console warnings
             // Browsers block audio until a user click, and hover is not always enough.
             if (hoverAudioRef.current.isPlaying) hoverAudioRef.current.stop();

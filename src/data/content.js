@@ -173,22 +173,20 @@ export const AWARDS = {
         items: [
             { label: '25+ Projects Shipped', date: 'Career', image: '/textures/about/SOTD.webp', url: 'https://github.com/Manas96-afk' },
             { label: '4+ Years Building for the Web', date: 'Career', image: '/textures/about/SOTD.webp', url: 'https://github.com/Manas96-afk' },
-            { label: '10M+ Views Generated', date: 'Career', image: '/textures/about/SOTD.webp', url: 'https://www.youtube.com/@cnomo_editz' },
+            { label: '13K+ Views Generated', date: 'Career', image: '/textures/about/SOTD.webp', url: 'https://www.youtube.com/@cnomo_editz' },
             { label: '150+ Videos Produced', date: 'Career', image: '/textures/about/SOTD.webp', url: 'https://www.youtube.com/@cnomo_editz' },
         ],
-        platformConfig: { label: 'HONOR', color: '#1a1a1a', icon: '⭐' },
+        platformConfig: { label: 'MILESTONE', color: '#1a1a1a', icon: '⭐' },
     },
     sotd: {
         id: 'award-sotd',
         layout: 'certificate_grid',
-        title: 'Featured Projects',
+        landscape: true,
+        title: 'HackPulse: The PreHeist — Organizer',
         items: [
-            { label: 'Rasmalai AI Assistant', date: 'React', image: '/textures/about/SOTD.webp', url: 'https://github.com/Manas96-afk' },
-            { label: 'DrugDex — drug encyclopedia', date: 'Full-stack', image: '/textures/about/SOTD.webp', url: 'https://github.com/Manas96-afk' },
-            { label: 'Manas Personal Website', date: 'R3F', image: '/textures/about/SOTD.webp', url: 'https://github.com/Manas96-afk' },
-            { label: 'MATELBUILD', date: 'Web', image: '/textures/about/SOTD.webp', url: 'https://github.com/Manas96-afk' },
+            { label: 'HackPulse: The PreHeist — Organizer (UEM Jaipur)', date: '4 October 2026', image: '/textures/about/hackpulse_certificate.jpg', url: 'https://hackpulse.dev/organizers/manas-bandhu' },
         ],
-        platformConfig: { label: 'AWARD', color: '#1a1a1a', icon: '🏆' },
+        platformConfig: { label: 'ORGANIZER', color: '#1a1a1a', icon: '⚡' },
     },
     sotm: {
         id: 'award-sotm',

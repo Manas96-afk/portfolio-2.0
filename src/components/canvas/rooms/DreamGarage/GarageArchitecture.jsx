@@ -167,6 +167,199 @@ const CeilingStructure = ({ floorY, height, depth, isWarmup }) => {
     );
 };
 
+const createSketchCanvasTexture = (drawFn, width = 512, height = 512) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+
+    // Warm sketch-paper background
+    ctx.fillStyle = '#f5f1e8';
+    ctx.fillRect(0, 0, width, height);
+
+    // Subtle paper grain lines
+    ctx.strokeStyle = 'rgba(58, 55, 50, 0.05)';
+    ctx.lineWidth = 1;
+    for (let y = 16; y < height; y += 20) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+    }
+
+    drawFn(ctx, width, height);
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.needsUpdate = true;
+    return tex;
+};
+
+const WallPhotoCanvas = ({ position, rotation = [0, Math.PI, 0], width, height, texture, frameColor = '#d6cebf' }) => (
+    <group position={position} rotation={rotation}>
+        {/* Outer wooden sketch frame */}
+        <SketchBox args={[width + 0.16, height + 0.16, 0.07]} position={[0, 0, 0]} color={frameColor} />
+        {/* Inner off-white mat */}
+        <SketchBox args={[width + 0.06, height + 0.06, 0.08]} position={[0, 0, 0.005]} color="#f7f4ec" edgeColor="#7c756a" />
+        {/* Artwork plane */}
+        <mesh position={[0, 0, 0.048]}>
+            <planeGeometry args={[width, height]} />
+            <meshBasicMaterial map={texture} />
+        </mesh>
+    </group>
+);
+
+const FrontWallCanvases = memo(() => {
+    const { trackTex, rpmTex, specTex } = useMemo(() => {
+        // 1. Nürburgring / Track circuit sketch canvas
+        const track = createSketchCanvasTexture((ctx, w, h) => {
+            ctx.strokeStyle = '#3a3732';
+            ctx.fillStyle = '#3a3732';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(24, 24, w - 48, h - 48);
+
+            ctx.font = 'bold 34px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('NÜRBURGRING', w / 2, 74);
+            ctx.font = '18px monospace';
+            ctx.fillStyle = '#6d665c';
+            ctx.fillText('NORDSCHLEIFE • 20.8 KM', w / 2, 102);
+
+            // Sketch circuit loop
+            ctx.strokeStyle = '#c44536';
+            ctx.lineWidth = 5;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(110, 260);
+            ctx.bezierCurveTo(90, 170, 170, 130, 250, 150);
+            ctx.bezierCurveTo(320, 170, 390, 120, 445, 175);
+            ctx.bezierCurveTo(485, 220, 440, 290, 360, 285);
+            ctx.bezierCurveTo(300, 280, 265, 340, 185, 330);
+            ctx.bezierCurveTo(130, 325, 120, 295, 110, 260);
+            ctx.stroke();
+
+            ctx.fillStyle = '#3a3732';
+            ctx.font = 'bold 20px monospace';
+            ctx.fillText('TEST TRACK • SECTOR 01-03', w / 2, h - 46);
+        }, 560, 400);
+
+        // 2. Redline Tachometer sketch canvas
+        const rpm = createSketchCanvasTexture((ctx, w, h) => {
+            ctx.strokeStyle = '#3a3732';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(20, 20, w - 40, h - 40);
+
+            const cx = w / 2;
+            const cy = h / 2 - 10;
+            const r = 135;
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, Math.PI * 0.75, Math.PI * 2.25);
+            ctx.lineWidth = 6;
+            ctx.stroke();
+
+            // Redline arc
+            ctx.beginPath();
+            ctx.arc(cx, cy, r - 12, Math.PI * 1.9, Math.PI * 2.25);
+            ctx.strokeStyle = '#c44536';
+            ctx.lineWidth = 10;
+            ctx.stroke();
+
+            // Ticks
+            ctx.strokeStyle = '#3a3732';
+            for (let i = 0; i <= 10; i++) {
+                const a = Math.PI * 0.75 + (i / 10) * Math.PI * 1.5;
+                ctx.lineWidth = i >= 8 ? 4 : 2.5;
+                ctx.beginPath();
+                ctx.moveTo(cx + Math.cos(a) * (r - 22), cy + Math.sin(a) * (r - 22));
+                ctx.lineTo(cx + Math.cos(a) * (r - 4), cy + Math.sin(a) * (r - 4));
+                ctx.stroke();
+            }
+
+            // Needle
+            ctx.strokeStyle = '#c44536';
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + Math.cos(Math.PI * 2.08) * (r - 28), cy + Math.sin(Math.PI * 2.08) * (r - 28));
+            ctx.stroke();
+
+            ctx.fillStyle = '#3a3732';
+            ctx.beginPath();
+            ctx.arc(cx, cy, 12, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.font = 'bold 30px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('9,500 RPM', cx, h - 78);
+            ctx.font = '18px monospace';
+            ctx.fillStyle = '#6d665c';
+            ctx.fillText('COLD START READY', cx, h - 46);
+        }, 440, 520);
+
+        // 3. Paddock / Garage Spec Plaque
+        const spec = createSketchCanvasTexture((ctx, w, h) => {
+            ctx.strokeStyle = '#3a3732';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(18, 18, w - 36, h - 36);
+
+            ctx.fillStyle = '#3b5f8a';
+            ctx.fillRect(36, 36, w - 72, 10);
+
+            ctx.fillStyle = '#3a3732';
+            ctx.font = 'bold 34px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('DREAM GARAGE', w / 2, 98);
+
+            ctx.font = '20px monospace';
+            ctx.fillStyle = '#5a534a';
+            ctx.fillText('23 MACHINES  •  3 WINGS  •  V8 / V12 / W16', w / 2, 142);
+
+            ctx.fillStyle = '#c44536';
+            ctx.fillRect(36, h - 46, w - 72, 8);
+        }, 640, 220);
+
+        return { trackTex: track, rpmTex: rpm, specTex: spec };
+    }, []);
+
+    return (
+        <group>
+            {/* Redline Tachometer sketch canvas — left of the gate */}
+            <WallPhotoCanvas
+                position={[-2.9, 0.75, -0.22]}
+                width={1.9}
+                height={2.25}
+                texture={rpmTex}
+            />
+
+            {/* Nürburgring Track sketch canvas — to the right of the gate */}
+            <WallPhotoCanvas
+                position={[2.9, 1.15, -0.22]}
+                width={2.4}
+                height={1.72}
+                texture={trackTex}
+            />
+
+            {/* Garage Spec Plaque — below track map on the right */}
+            <WallPhotoCanvas
+                position={[2.9, -0.25, -0.22]}
+                width={2.4}
+                height={0.82}
+                texture={specTex}
+            />
+
+            {/* Garage Spec / Welcome Plaque above the gate */}
+            <WallPhotoCanvas
+                position={[0, 1.95, -0.22]}
+                width={2.2}
+                height={0.76}
+                texture={specTex}
+            />
+        </group>
+    );
+});
+
 const GarageArchitecture = memo(({ isWarmup, activeWingLabel, closeFrontDoor = false }) => {
     const { width, height, depth, floorY } = GARAGE_DIMS;
     const roomCenterY = floorY + height / 2;
@@ -267,6 +460,9 @@ const GarageArchitecture = memo(({ isWarmup, activeWingLabel, closeFrontDoor = f
                     </group>
                 )}
             </group>
+
+            {/* Hanging photo canvases on the inner side of the front wall (Hot Wheels display + automotive sketches) */}
+            <FrontWallCanvases />
 
             {/* Left & Right walls */}
             <mesh

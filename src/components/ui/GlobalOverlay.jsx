@@ -418,7 +418,8 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                                 className="awards-scroll-container"
                                 style={{
                                     display: 'grid',
-                                    gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fill, minmax(280px, 1fr))',
+                                    gridTemplateColumns: isMobile ? '1fr' : (content.landscape ? 'minmax(320px, 640px)' : 'repeat(auto-fill, minmax(280px, 1fr))'),
+                                    justifyContent: content.landscape ? 'center' : 'stretch',
                                     alignContent: 'start',
                                     height: '100%',
                                     overflowY: 'auto',
@@ -447,8 +448,8 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                                         <div style={{
                                             position: 'relative',
                                             width: '100%',
-                                            paddingBottom: '141%', // A4 Portrait ratio
-                                            backgroundColor: '#eee',
+                                            paddingBottom: content.landscape ? '72%' : '141%', // Landscape certificate vs A4 Portrait ratio
+                                            backgroundColor: content.landscape ? '#f9f9f9' : '#eee',
                                             border: '2px solid #1a1a1a',
                                             overflow: 'hidden',
                                             borderRadius: '2px 255px 3px 255px / 255px 5px 225px 3px'
@@ -464,7 +465,7 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                                                     left: 0,
                                                     width: '100%',
                                                     height: '100%',
-                                                    objectFit: 'fill'
+                                                    objectFit: content.landscape ? 'contain' : 'fill'
                                                 }}
                                             />
                                         </div>

@@ -406,16 +406,6 @@ const CarBay = memo(({
                     </group>
                 )}
             </group>
-
-            {/* Interactive START ENGINE Pedestal */}
-            {car && (
-                <StartEnginePedestal
-                    position={[bay.pedestalX, floorY, bay.pedestalZ]}
-                    rotY={pedestalRotY}
-                    isRunning={isRunning}
-                    onToggleEngine={() => onToggleEngine?.(car)}
-                />
-            )}
         </group>
     );
 });

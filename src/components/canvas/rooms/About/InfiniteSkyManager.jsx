@@ -569,7 +569,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                 anchorY="middle"
                 font="/fonts/RubikScribble-Regular.ttf"
             >
-                AWARDS
+                MILESTONES
             </Text>
 
             {/* === SOTD (behind SOTY, rendered second) === */}
@@ -609,27 +609,27 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     position={[0, buttonY, 0.05]}
                     onHoverChange={makeCardHoverHandler(sotdCardRevealRef, sotdCardPaintedRef, sotdHideDelayRef)}
                 />
-                {/* AWARD LABEL */}
+                {/* MILESTONE LABEL */}
                 <Text
                     position={[0, 0.95, 0.01]}
-                    fontSize={0.45}
+                    fontSize={0.3}
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
                     font="/fonts/CabinSketch-Bold.ttf"
                 >
-                    SOTD
+                    HACKATHON
                 </Text>
-                {/* AWARD COUNT */}
+                {/* MILESTONE STAT */}
                 <Text
-                    position={[-0.05, 0, 0.01]}
-                    fontSize={0.8}
+                    position={[-0.03, 0, 0.01]}
+                    fontSize={0.33}
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
                     font="/fonts/CabinSketch-Bold.ttf"
                 >
-                    {awardsData.sotd.items.length}
+                    ORGANIZER
                 </Text>
             </group>
 
@@ -661,7 +661,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                 <AwardButton
                     onClick={(e) => {
                         e.stopPropagation();
-                        openOverlay(awardsData.sotm);
+                        window.open('https://www.youtube.com/@cnomo_editz', '_blank', 'noopener,noreferrer');
                     }}
                     texture={buttonTexture}
                     paintedTexture={buttonPaintedTexture}
@@ -670,27 +670,27 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     position={[0, buttonY, 0.05]}
                     onHoverChange={makeCardHoverHandler(sotmCardRevealRef, sotmCardPaintedRef, sotmHideDelayRef)}
                 />
-                {/* AWARD LABEL */}
+                {/* MILESTONE LABEL */}
                 <Text
                     position={[0, 0.95, 0.01]}
-                    fontSize={0.45}
+                    fontSize={0.38}
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
                     font="/fonts/CabinSketch-Bold.ttf"
                 >
-                    SOTM
+                    VIEWS
                 </Text>
-                {/* AWARD COUNT */}
+                {/* MILESTONE STAT */}
                 <Text
                     position={[-0.05, 0, 0.01]}
-                    fontSize={0.8}
+                    fontSize={0.58}
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
                     font="/fonts/CabinSketch-Bold.ttf"
                 >
-                    {awardsData.sotm.items.length}
+                    13K+
                 </Text>
             </group>
 
@@ -731,27 +731,27 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     position={[0, buttonY, 0.05]}
                     onHoverChange={makeCardHoverHandler(sotyCardRevealRef, sotyCardPaintedRef, sotyHideDelayRef)}
                 />
-                {/* AWARD LABEL */}
+                {/* MILESTONE LABEL */}
                 <Text
                     position={[0, 0.95, 0.01]}
-                    fontSize={0.45}
+                    fontSize={0.35}
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
                     font="/fonts/CabinSketch-Bold.ttf"
                 >
-                    OTHER
+                    TOOLBOX
                 </Text>
-                {/* AWARD COUNT */}
+                {/* MILESTONE STAT */}
                 <Text
                     position={[-0.05, 0, 0.01]}
-                    fontSize={0.8}
+                    fontSize={0.52}
                     color="#1a1a1a"
                     anchorX="center"
                     anchorY="middle"
                     font="/fonts/CabinSketch-Bold.ttf"
                 >
-                    {awardsData.other.items.length}
+                    4+ YRS
                 </Text>
             </group>
         </group>

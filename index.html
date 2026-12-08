@@ -60,6 +60,60 @@
       border: 0 !important;
     }
   </style>
+  <!-- Structured Data (Person, ProfilePage & WebSite — no VideoObject) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://the-manas-bandhu.vercel.app/#website",
+        "url": "https://the-manas-bandhu.vercel.app/",
+        "name": "Manas Bandhu Portfolio",
+        "description": "Interactive 3D portfolio by Manas Bandhu (@cnomo_editz). Explore cinematic video edits, motion graphics, and web projects in a hand-drawn gallery.",
+        "inLanguage": "en-US",
+        "publisher": {
+          "@id": "https://the-manas-bandhu.vercel.app/#person"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://the-manas-bandhu.vercel.app/#person",
+        "name": "Manas Bandhu",
+        "alternateName": "@cnomo_editz",
+        "url": "https://the-manas-bandhu.vercel.app/",
+        "image": "https://the-manas-bandhu.vercel.app/og-image.webp",
+        "jobTitle": "Video Editor, Motion Designer & Web Developer",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Jaipur, India"
+        },
+        "sameAs": [
+          "https://www.youtube.com/@cnomo_editz",
+          "https://github.com/Manas96-afk",
+          "https://www.linkedin.com/in/manasbandhu",
+          "https://www.instagram.com/cnomo_editz",
+          "https://x.com/manas_1303x"
+        ]
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://the-manas-bandhu.vercel.app/#profilepage",
+        "url": "https://the-manas-bandhu.vercel.app/",
+        "name": "Manas Bandhu | Video Editor, Motion Designer & Web Developer",
+        "isPartOf": {
+          "@id": "https://the-manas-bandhu.vercel.app/#website"
+        },
+        "mainEntity": {
+          "@id": "https://the-manas-bandhu.vercel.app/#person"
+        },
+        "about": {
+          "@id": "https://the-manas-bandhu.vercel.app/#person"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body>

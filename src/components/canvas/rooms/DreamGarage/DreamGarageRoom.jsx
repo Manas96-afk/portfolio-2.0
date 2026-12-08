@@ -18,12 +18,12 @@ import {
 } from './carCatalog';
 
 const AISLE_MIN_Z = -27.0;
-const AISLE_MAX_Z = -1.50;
+const AISLE_MAX_Z = -2.50;
 
 const DreamGarageRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
     const groupRef = useRef();
     const hasSignaledReady = useRef(false);
-    const { camera } = useThree();
+    const { camera, size } = useThree();
     const { isTeleporting } = useScene();
     const { globalVolume, isMuted, enableAudio } = useAudio();
 
@@ -34,7 +34,7 @@ const DreamGarageRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
     // Camera navigation refs
     const [frontDoorClosed, setFrontDoorClosed] = useState(false);
     const cameraControlReady = useRef(false);
-    const targetAisleZ = useRef(-1.5);
+    const targetAisleZ = useRef(-2.5);
     const currentLookAt = useRef(new THREE.Vector3());
     const lookAtInitialized = useRef(false);
     const touchStartY = useRef(null);
@@ -183,7 +183,8 @@ const DreamGarageRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
             const { bay } = selectedBayInfo;
             const isLeft = bay.side === 'left';
             const bayAngle = Math.PI * 0.14;
-            const viewDist = 6.2;
+            const aspect = size.width / Math.max(size.height, 1);
+            const viewDist = aspect < 0.85 ? 7.8 : aspect < 1.15 ? 6.9 : 6.2;
             // Position camera straight in front of the car's pad (perpendicular to its aisle-facing front)
             tempCamPos.set(
                 bay.x + (isLeft ? 1 : -1) * viewDist * Math.cos(bayAngle),
@@ -192,8 +193,10 @@ const DreamGarageRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
             );
             tempLookPos.set(bay.x, -0.35, bay.z);
         } else {
-            tempCamPos.set(0, 1.35, targetAisleZ.current);
-            tempLookPos.set(0, 1.05, targetAisleZ.current - 16);
+            const aspect = size.width / Math.max(size.height, 1);
+            const isNarrow = aspect < 0.85;
+            tempCamPos.set(0, isNarrow ? 1.65 : 1.35, targetAisleZ.current);
+            tempLookPos.set(0, isNarrow ? 0.65 : 1.05, targetAisleZ.current - 16);
         }
 
         groupRef.current.localToWorld(tempCamPos);
@@ -262,7 +265,7 @@ const DreamGarageRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
                 }
             });
             setActiveWing(wingIdx);
-            targetAisleZ.current = -1.5;
+            targetAisleZ.current = -2.5;
         },
         [activeWing, stopEngineAudio]
     );
@@ -303,6 +306,20 @@ const DreamGarageRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
         };
     }, [isWarmup, showRoom, handleSelectWing, handleToggleEngine]);
 
+    const aspect = size.width / Math.max(size.height, 1);
+    const isNarrow = aspect < 0.85;
+    const responsiveBays = useMemo(
+        () =>
+            isNarrow
+                ? BAY_POSITIONS.map((bay) => ({
+                      ...bay,
+                      x: bay.x * 0.62,
+                      z: bay.z - 1.5,
+                  }))
+                : BAY_POSITIONS,
+        [isNarrow]
+    );
+
     if (!showRoom) return null;
 
     const activeWingMeta = CAR_LINEUPS[activeWing];
@@ -330,7 +347,7 @@ const DreamGarageRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
                 />
 
                 {/* 8 Display Bays (4 Left, 4 Right) */}
-                {BAY_POSITIONS.map((bay, idx) => {
+                {responsiveBays.map((bay, idx) => {
                     const car = wingCars[idx] || null;
                     return (
                         <CarBay

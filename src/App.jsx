@@ -27,6 +27,20 @@ if (POSTHOG_KEY) {
   });
 }
 
+const ResponsiveCameraFov = () => {
+  const { camera, size } = useThree();
+  useEffect(() => {
+    if (!camera || !size.height) return;
+    const aspect = size.width / size.height;
+    const targetFov = aspect < 0.65 ? 88 : aspect < 0.85 ? 78 : aspect < 1.1 ? 66 : 60;
+    if (camera.fov !== targetFov) {
+      camera.fov = targetFov;
+      camera.updateProjectionMatrix();
+    }
+  }, [camera, size.width, size.height]);
+  return null;
+};
+
 // Lazy load the heavy 3D experience
 const Experience = lazy(() => import('./components/canvas/Experience'));
 
@@ -189,6 +203,7 @@ function AppContent() {
             >
               <color attach="background" args={[CORRIDOR_PALETTE.atmosphere]} />
               <fog attach="fog" args={[CORRIDOR_PALETTE.fog, 15, 50]} />
+              <ResponsiveCameraFov />
 
               {/* Scale performance down if fps drops */}
               <PerformanceMonitor

@@ -26,7 +26,7 @@ export const AUDIO_SETTINGS = {
 // Using CHUNK_LENGTH to create looping story (every ~40 units restarts)
 const STORY_MILESTONES = [
     { id: 'intro', position: [0, 0, -15], type: 'intro', title: 'MANAS', subtitle: '< creative developer />' },
-    { id: 'awards', position: [0, 0, -55], type: 'awards', title: 'AWARDS', subtitle: '25+ Projects Shipped • 10M+ Views Generated' },
+    { id: 'awards', position: [0, 0, -55], type: 'awards', title: 'MILESTONES', subtitle: 'HackPulse Organizer • 13K+ Views Generated' },
     { id: 'journey', position: [0, 0, -95], type: 'journey', title: 'JOURNEY', subtitle: 'BCA @ University of Engineering & Management, Jaipur' },
     { id: 'skills', position: [0, 0, -135], type: 'skills', title: 'SKILLS', subtitle: 'Video Editing • Python • Power BI • AI Tools' },
 ];

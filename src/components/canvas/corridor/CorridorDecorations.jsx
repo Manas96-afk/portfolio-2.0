@@ -6,6 +6,7 @@ import gsap from 'gsap';
 import '../shaders/RevealMaterial';
 import { isTouchDevice } from '../../../utils/deviceDetect';
 import { CORRIDOR_PALETTE } from '../../../config/corridorPalette';
+import { useScene } from '../../../context/SceneContext';
 /**
  * CorridorDecorations - Dekoracje korytarza.
  * 
@@ -98,6 +99,7 @@ const PictureContent = ({ imagePath, imagePaintedPath, width, height, isPainted,
 
 const InspectableFrame = ({ frame, wallX, frameTexture, framePaintedTexture, CABIN_SKETCH_URL, setCameraOverride }) => {
     const { camera, viewport } = useThree();
+    const { isInRoom, isTeleporting } = useScene();
     const groupRef = useRef();
     const frameMaterialRef = useRef();
     const framePaintedRef = useRef();
@@ -127,11 +129,22 @@ const InspectableFrame = ({ frame, wallX, frameTexture, framePaintedTexture, CAB
     useEffect(() => {
         return () => {
             if (isInspected) {
+                window.__IS_INSPECTING_FRAME = false;
                 if (setCameraOverride) setCameraOverride(false);
                 window.dispatchEvent(new CustomEvent('inspectChange', { detail: false }));
             }
         };
     }, [isInspected, setCameraOverride]);
+
+    // Auto-close inspected display if entering a room or teleporting
+    useEffect(() => {
+        if ((isInRoom || isTeleporting) && isInspected) {
+            setIsInspected(false);
+            window.__IS_INSPECTING_FRAME = false;
+            if (setCameraOverride) setCameraOverride(false);
+            window.dispatchEvent(new CustomEvent('inspectChange', { detail: false }));
+        }
+    }, [isInRoom, isTeleporting, isInspected, setCameraOverride]);
 
     useEffect(() => {
         if (isHovered && !isMobile) document.body.style.cursor = 'pointer';
@@ -242,6 +255,7 @@ const InspectableFrame = ({ frame, wallX, frameTexture, framePaintedTexture, CAB
                     e.stopPropagation();
                     setIsInspected((prev) => {
                         const next = !prev;
+                        window.__IS_INSPECTING_FRAME = next;
                         if (setCameraOverride) setCameraOverride(next); // Blokowanie / odblokowanie poruszania kamerą
                         window.dispatchEvent(new CustomEvent('inspectChange', { detail: next }));
                         return next;
@@ -262,30 +276,42 @@ const InspectableFrame = ({ frame, wallX, frameTexture, framePaintedTexture, CAB
             </mesh>
 
             {/* RAMKA PAINTED (behind sketch) */}
-            <mesh ref={framePaintedRef} position={[0, 0, -0.001]} scale={[0.98, 0.98, 1]}>
-                <planeGeometry args={[frame.width, frame.height]} />
-                <meshBasicMaterial color="#e0e0e0"
-                    map={framePaintedTexture}
-                    transparent={true}
-                    alphaTest={0.5}
-                    side={THREE.DoubleSide}
-                    roughness={0.9}
-                />
-            </mesh>
+            {!frame.hideFrame && (
+                <mesh ref={framePaintedRef} position={[0, 0, -0.001]} scale={[0.98, 0.98, 1]}>
+                    <planeGeometry args={[frame.width, frame.height]} />
+                    <meshBasicMaterial color="#e0e0e0"
+                        map={framePaintedTexture}
+                        transparent={true}
+                        alphaTest={0.5}
+                        side={THREE.DoubleSide}
+                        roughness={0.9}
+                    />
+                </mesh>
+            )}
 
             {/* RAMKA SKETCH OVERLAY (front) */}
-            <mesh position={[0, 0, 0]}>
-                <planeGeometry args={[frame.width, frame.height]} />
-                <revealMaterial color={CORRIDOR_PALETTE.propPeach}
-                    ref={frameMaterialRef}
-                    map={frameTexture}
-                    transparent={true}
-                    alphaTest={0.1}
-                    side={THREE.DoubleSide}
-                    roughness={0.9}
-                    uProgress={0.0}
-                />
-            </mesh>
+            {!frame.hideFrame && (
+                <mesh position={[0, 0, 0]}>
+                    <planeGeometry args={[frame.width, frame.height]} />
+                    <revealMaterial color={CORRIDOR_PALETTE.propPeach}
+                        ref={frameMaterialRef}
+                        map={frameTexture}
+                        transparent={true}
+                        alphaTest={0.1}
+                        side={THREE.DoubleSide}
+                        roughness={0.9}
+                        uProgress={0.0}
+                    />
+                </mesh>
+            )}
+
+            {/* 3D shelf backing depth when rendered as a wall-mounted shelf */}
+            {frame.hideFrame && (
+                <mesh position={[0, 0, -0.025]}>
+                    <boxGeometry args={[frame.width, frame.height, 0.06]} />
+                    <meshBasicMaterial color={frame.shelfColor || '#c89c68'} />
+                </mesh>
+            )}
 
             {/* OBRAZEK WEWNĄTRZ */}
             {frame.image && (
@@ -430,6 +456,21 @@ const CorridorDecorations = ({ segmentLength, zOffset, corridorWidth = 4, corrid
             signatureY: 0,
             signatureSize: 0.12,
             signatureColor: '#333333'
+        },
+        {
+            z: zOffset - 64,         // Corridor left wall directly opposite DREAM GARAGE gate (relZ -66 -> zOffset - 64)
+            side: 'left',
+            width: 1.85,
+            height: 1.85,
+            y: 0.25,
+            id: 'frame-5',
+            hideFrame: true,         // Render directly as a wall-mounted Hot Wheels shelf (no picture frame)
+            shelfColor: '#c89c68',
+            image: '/textures/garage/hotwheels_display_painted.png',
+            imageWidth: 1.85,
+            imageHeight: 1.85,
+            imageTint: '#ffffff',
+            offsetFromWall: 0.1,
         },
     ], [zOffset]);
 
@@ -645,6 +686,70 @@ const CorridorDecorations = ({ segmentLength, zOffset, corridorWidth = 4, corrid
                 rotation={[0, Math.PI / 4, 0]} // Obrócone w stronę korytarza (z lewej)
             >
                 <planeGeometry args={[1.8, 1.8 / 0.602]} />
+                <meshBasicMaterial color={CORRIDOR_PALETTE.propMint}
+                    map={treeTexture}
+                    transparent={true}
+                    alphaTest={0.1}
+                    side={THREE.DoubleSide}
+                    roughness={0.8}
+                />
+            </mesh>
+
+            {/* === PROPS NEAR LAST TWO DOORS (DREAM GARAGE -66 & LET'S CONNECT -82) === */}
+            {/* Potted Tree on Left wall between Hot Wheels shelf (-64) and Let's Connect door (-82) */}
+            <mesh
+                position={[-wallX + 0.78, floorY + 1.45, zOffset - 71]}
+                rotation={[0, Math.PI / 4, 0]}
+            >
+                <planeGeometry args={[1.7, 1.7 / 0.602]} />
+                <meshBasicMaterial color={CORRIDOR_PALETTE.propMint}
+                    map={treeTexture}
+                    transparent={true}
+                    alphaTest={0.1}
+                    side={THREE.DoubleSide}
+                    roughness={0.8}
+                />
+            </mesh>
+
+            {/* Side Cabinet + Standing Frame + Flower on Right wall near Let's Connect (-75) */}
+            <group position={[wallX - 0.26, floorY, zOffset - 75]}>
+                <mesh position={[0, 0.5, 0]}>
+                    <boxGeometry args={[0.5, 1.0, 0.8]} />
+                    <meshBasicMaterial color={CORRIDOR_PALETTE.propPeach} attach="material-0" map={cabinetRestTexture} />
+                    <meshBasicMaterial color={CORRIDOR_PALETTE.propPeach} attach="material-1" map={cabinetFrontTexture} />
+                    <meshBasicMaterial color={CORRIDOR_PALETTE.propPeach} attach="material-2" map={cabinetRestTexture} />
+                    <meshBasicMaterial color={CORRIDOR_PALETTE.propPeach} attach="material-3" map={cabinetRestTexture} />
+                    <meshBasicMaterial color={CORRIDOR_PALETTE.propPeach} attach="material-4" map={cabinetRestTexture} />
+                    <meshBasicMaterial color={CORRIDOR_PALETTE.propPeach} attach="material-5" map={cabinetRestTexture} />
+                </mesh>
+                <mesh position={[0, 1.2, -0.14]} rotation={[0, -Math.PI / 2 + 0.25, 0]}>
+                    <planeGeometry args={[0.3, 0.3 / 0.777]} />
+                    <meshBasicMaterial color={CORRIDOR_PALETTE.propLavender}
+                        map={standingFrameTexture}
+                        transparent={true}
+                        alphaTest={0.1}
+                        side={THREE.DoubleSide}
+                        roughness={0.8}
+                    />
+                </mesh>
+                <mesh position={[0, 1.2, 0.16]} rotation={[0, -Math.PI / 4, 0]}>
+                    <planeGeometry args={[0.3, 0.3 / 0.758]} />
+                    <meshBasicMaterial color={CORRIDOR_PALETTE.propPink}
+                        map={flowerTexture}
+                        transparent={true}
+                        alphaTest={0.1}
+                        side={THREE.DoubleSide}
+                        roughness={0.8}
+                    />
+                </mesh>
+            </group>
+
+            {/* Potted Tree on Right wall near the end of corridor (-86), opposite Let's Connect */}
+            <mesh
+                position={[wallX - 0.8, floorY + 1.5, zOffset - 86]}
+                rotation={[0, -Math.PI / 4, 0]}
+            >
+                <planeGeometry args={[1.75, 1.75 / 0.602]} />
                 <meshBasicMaterial color={CORRIDOR_PALETTE.propMint}
                     map={treeTexture}
                     transparent={true}
