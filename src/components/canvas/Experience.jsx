@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
+import * as THREE from 'three';
 
 import InfiniteCorridorManager from './corridor/InfiniteCorridorManager';
 import EntranceDoors from './entrance/EntranceDoors';
@@ -9,6 +10,13 @@ import RoomWarmup from './corridor/RoomWarmup';
 import useInfiniteCamera from '../../hooks/useInfiniteCamera';
 import SignSystem from './entrance/SignSystem';
 import { useScene } from '../../context/SceneContext';
+
+// === TOP-DOWN LAYOUT DEBUG CAMERA (set enabled: false when done experimenting) ===
+const TOP_DOWN_DEBUG = {
+    enabled: false,
+    position: [12, 34, -54], // [X, Y (height), Z] straight above corridor & Dream Garage
+    rotation: [-Math.PI / 2, 0, 0], // Straight down (-Y), screen-up = corridor forward (-Z)
+};
 
 // Positioning:
 // - Segment -1's SegmentDoors are at Z=15
@@ -38,8 +46,80 @@ const Experience = ({ isLoaded, onSceneReady, performanceTier }) => {
         scrollSpeed: 0.025,
         parallaxIntensity: 0.4,
         smoothing: 0.06,
-        scrollEnabled: hasEntered && !isTeleporting && !isInRoom,
-        parallaxEnabled: hasEntered && !isTeleporting && !isInRoom
+        scrollEnabled: hasEntered && !isTeleporting && !isInRoom && !TOP_DOWN_DEBUG.enabled,
+        parallaxEnabled: hasEntered && !isTeleporting && !isInRoom && !TOP_DOWN_DEBUG.enabled
+    });
+
+    const pressedKeys = useRef(new Set());
+    const isDraggingCam = useRef(false);
+    const lastMouse = useRef({ x: 0, y: 0 });
+    const yawPitch = useRef({ yaw: 0, pitch: -0.95 });
+
+    useEffect(() => {
+        window.__FREE_CAM_DEBUG = TOP_DOWN_DEBUG.enabled;
+        if (!TOP_DOWN_DEBUG.enabled) return;
+        camera.position.set(...TOP_DOWN_DEBUG.position);
+        camera.rotation.order = 'YXZ';
+        camera.rotation.set(yawPitch.current.pitch, yawPitch.current.yaw, 0);
+
+        const onKeyDown = (e) => pressedKeys.current.add(e.key.toLowerCase());
+        const onKeyUp = (e) => pressedKeys.current.delete(e.key.toLowerCase());
+        const onPointerDown = (e) => {
+            isDraggingCam.current = true;
+            lastMouse.current = { x: e.clientX, y: e.clientY };
+        };
+        const onPointerUp = () => {
+            isDraggingCam.current = false;
+        };
+        const onPointerMove = (e) => {
+            if (!isDraggingCam.current) return;
+            const dx = e.clientX - lastMouse.current.x;
+            const dy = e.clientY - lastMouse.current.y;
+            lastMouse.current = { x: e.clientX, y: e.clientY };
+            yawPitch.current.yaw -= dx * 0.004;
+            yawPitch.current.pitch = THREE.MathUtils.clamp(
+                yawPitch.current.pitch - dy * 0.004,
+                -Math.PI / 2 + 0.01,
+                Math.PI / 2 - 0.01
+            );
+            camera.rotation.order = 'YXZ';
+            camera.rotation.set(yawPitch.current.pitch, yawPitch.current.yaw, 0);
+        };
+
+        window.addEventListener('keydown', onKeyDown);
+        window.addEventListener('keyup', onKeyUp);
+        window.addEventListener('pointerdown', onPointerDown);
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('pointermove', onPointerMove);
+        return () => {
+            window.__FREE_CAM_DEBUG = false;
+            window.removeEventListener('keydown', onKeyDown);
+            window.removeEventListener('keyup', onKeyUp);
+            window.removeEventListener('pointerdown', onPointerDown);
+            window.removeEventListener('pointerup', onPointerUp);
+            window.removeEventListener('pointermove', onPointerMove);
+            pressedKeys.current.clear();
+        };
+    }, [camera]);
+
+    useFrame((_, delta) => {
+        if (!TOP_DOWN_DEBUG.enabled || pressedKeys.current.size === 0) return;
+        const speed = (pressedKeys.current.has('shift') ? 32 : 16) * Math.min(delta, 0.05);
+        const forward = new THREE.Vector3();
+        camera.getWorldDirection(forward);
+        const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize();
+        const move = new THREE.Vector3();
+
+        if (pressedKeys.current.has('w') || pressedKeys.current.has('arrowup')) move.addScaledVector(forward, speed);
+        if (pressedKeys.current.has('s') || pressedKeys.current.has('arrowdown')) move.addScaledVector(forward, -speed);
+        if (pressedKeys.current.has('d') || pressedKeys.current.has('arrowright')) move.addScaledVector(right, speed);
+        if (pressedKeys.current.has('a') || pressedKeys.current.has('arrowleft')) move.addScaledVector(right, -speed);
+        if (pressedKeys.current.has('e') || pressedKeys.current.has(' ')) move.y += speed;
+        if (pressedKeys.current.has('q') || pressedKeys.current.has('c')) move.y -= speed;
+
+        if (move.lengthSq() > 0) {
+            camera.position.add(move);
+        }
     });
 
     // NOTE: Camera override is now managed directly by DoorSection.jsx

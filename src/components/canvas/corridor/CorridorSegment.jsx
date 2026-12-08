@@ -59,7 +59,7 @@ const DOORS = [
         label: 'DREAM GARAGE',
         icon: '⚙',
         color: '#e8eef5',
-        enterDistance: 4.5
+        enterDistance: 6.5
     },
     {
         key: 'contact',

@@ -176,6 +176,7 @@ const DreamGarageRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
     const tempLookPos = useMemo(() => new THREE.Vector3(), []);
 
     useFrame((_, delta) => {
+        if (window.__FREE_CAM_DEBUG) return;
         if (!showRoom || isWarmup || isExiting || !cameraControlReady.current || !groupRef.current) return;
 
         if (selectedBayInfo) {

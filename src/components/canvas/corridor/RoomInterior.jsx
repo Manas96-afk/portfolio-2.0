@@ -92,19 +92,21 @@ const RoomInterior = memo(({ label, showRoom, onReady, isExiting }) => {
         bbRight.repeat.set(corridorDepth / NATURAL_TILE_W, 1);
 
         return {
-            corridorFloor: new THREE.MeshBasicMaterial({ color: CORRIDOR_PALETTE.floor,  map: floorTex, side: THREE.DoubleSide }),
-            corridorWallL: new THREE.MeshBasicMaterial({ color: CORRIDOR_PALETTE.wall,  map: wallTexL, side: THREE.DoubleSide }),
-            corridorWallR: new THREE.MeshBasicMaterial({ color: CORRIDOR_PALETTE.wall,  map: wallTexR, side: THREE.DoubleSide }),
-            corridorCeiling: new THREE.MeshBasicMaterial({ color: CORRIDOR_PALETTE.ceiling,  map: ceilTex, side: THREE.DoubleSide }),
-            bbLeft: new THREE.MeshBasicMaterial({ color: CORRIDOR_PALETTE.baseboard,  map: bbLeft, side: THREE.DoubleSide }),
-            bbRight: new THREE.MeshBasicMaterial({ color: CORRIDOR_PALETTE.baseboard,  map: bbRight, side: THREE.DoubleSide }),
-            threshold: new THREE.MeshBasicMaterial({ color: CORRIDOR_PALETTE.threshold, 
+            corridorFloor: new THREE.MeshBasicMaterial({ color: CORRIDOR_PALETTE.floor, map: floorTex, side: THREE.DoubleSide }),
+            corridorWallL: new THREE.MeshBasicMaterial({ color: CORRIDOR_PALETTE.wall, map: wallTexL, side: THREE.DoubleSide }),
+            corridorWallR: new THREE.MeshBasicMaterial({ color: CORRIDOR_PALETTE.wall, map: wallTexR, side: THREE.DoubleSide }),
+            corridorCeiling: new THREE.MeshBasicMaterial({ color: CORRIDOR_PALETTE.ceiling, map: ceilTex, side: THREE.DoubleSide }),
+            bbLeft: new THREE.MeshBasicMaterial({ color: CORRIDOR_PALETTE.baseboard, map: bbLeft, side: THREE.DoubleSide }),
+            bbRight: new THREE.MeshBasicMaterial({ color: CORRIDOR_PALETTE.baseboard, map: bbRight, side: THREE.DoubleSide }),
+            threshold: new THREE.MeshBasicMaterial({
+                color: CORRIDOR_PALETTE.threshold,
                 map: (() => {
                     const t = bbTexSrc.clone();
                     t.needsUpdate = true;
                     t.wrapS = t.wrapT = THREE.RepeatWrapping;
                     t.repeat.set(corridorWidth / NATURAL_TILE_W, 1);
-                    return t; })(),
+                    return t;
+                })(),
 
                 side: THREE.DoubleSide
             }),
@@ -140,16 +142,14 @@ const RoomInterior = memo(({ label, showRoom, onReady, isExiting }) => {
 
     return (
         <group position={[0, -0.149, 0]}>
-            {/* === CORRIDOR (The "Mini-Corridor" Transition — skipped for Dream Garage so it joins the door directly) === */}
-            {!isDreamGarage && (
-                <>
-                    {/* Left wall */}
-                    <mesh
-                        position={[-corridorWidth / 2, 0, -halfDepth]}
-                        rotation={[0, Math.PI / 2, 0]}
-                        geometry={geometries.corridorSideWall}
-                        material={materials.corridorWallL}
-                    />
+            {/* === CORRIDOR (The "Mini-Corridor" Transition) === */}
+            {/* Left wall */}
+            <mesh
+                position={[-corridorWidth / 2, 0, -halfDepth]}
+                rotation={[0, Math.PI / 2, 0]}
+                geometry={geometries.corridorSideWall}
+                material={materials.corridorWallL}
+            />
 
             {/* Right wall */}
             <mesh
@@ -191,15 +191,13 @@ const RoomInterior = memo(({ label, showRoom, onReady, isExiting }) => {
                 material={materials.bbRight}
             />
 
-                    {/* === THRESHOLD (End of Mini-Corridor) === */}
-                    <mesh
-                        position={[0, -corridorHeight / 2 + 0.005, -corridorDepth]}
-                        rotation={[-Math.PI / 2, 0, 0]}
-                        geometry={geometries.threshold}
-                        material={materials.threshold}
-                    />
-                </>
-            )}
+            {/* === THRESHOLD (End of Mini-Corridor) === */}
+            <mesh
+                position={[0, -corridorHeight / 2 + 0.005, -corridorDepth]}
+                rotation={[-Math.PI / 2, 0, 0]}
+                geometry={geometries.threshold}
+                material={materials.threshold}
+            />
 
             {/* === ROOM CONTENT === */}
             {showRoom && (
@@ -238,8 +236,8 @@ const RoomInterior = memo(({ label, showRoom, onReady, isExiting }) => {
                             </Suspense>
                         </group>
                     ) : label === 'DREAM GARAGE' ? (
-                        // === DREAM GARAGE ROOM (joined directly to door threshold) ===
-                        <group position={[0, -0.5, 0]}>
+                        // === DREAM GARAGE ROOM (Tweak position / rotation here to align with door & corridor) ===
+                        <group position={[0, -0.5, -0.31]} rotation={[0, 0, 0]}>
                             <Suspense fallback={null}>
                                 <DreamGarageRoom showRoom={showRoom} onReady={onReady} isExiting={isExiting} />
                             </Suspense>

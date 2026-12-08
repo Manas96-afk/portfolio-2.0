@@ -173,35 +173,13 @@ const GarageArchitecture = memo(({ isWarmup, activeWingLabel, closeFrontDoor = f
     const roomCenterZ = -depth / 2;
 
     const { geometries, materials } = useMemo(() => {
-        // Custom floor/ceiling polygon that joins flush at the gate (z=0) and angles the front-left edge
-        // cleanly outside the corridor's 24.2-deg sawtooth wall so nothing ever pokes into the corridor.
-        const frontLeftDz = 12.0;
-        const roomShape = new THREE.Shape();
-        roomShape.moveTo(-1.2, 0);
-        roomShape.lineTo(width / 2, 0);
-        roomShape.lineTo(width / 2, depth);
-        roomShape.lineTo(-width / 2, depth);
-        roomShape.lineTo(-width / 2, frontLeftDz);
-        roomShape.closePath();
-
-        const leftWallLen = depth - frontLeftDz;
-        const frontLeftDx = width / 2 - 1.2; // 17.8
-        const frontLeftLen = Math.hypot(frontLeftDx, frontLeftDz);
-        const frontLeftAngle = Math.atan2(frontLeftDz, frontLeftDx);
-
         const geos = {
-            floorCeiling: new THREE.ShapeGeometry(roomShape),
-            rightWall: new THREE.PlaneGeometry(depth, height),
-            leftWall: new THREE.PlaneGeometry(leftWallLen, height),
+            floorCeiling: new THREE.PlaneGeometry(width, depth),
+            sideWall: new THREE.PlaneGeometry(depth, height),
             backWall: new THREE.PlaneGeometry(width, height),
             aisleLine: new THREE.PlaneGeometry(0.14, depth - 2),
             centerLine: new THREE.PlaneGeometry(0.05, depth - 2),
             bannerStripe: new THREE.PlaneGeometry(24, 0.24),
-            leftWallLen,
-            frontLeftLen,
-            frontLeftAngle,
-            frontLeftMidX: -(1.2 + width / 2) / 2,
-            frontLeftMidZ: -frontLeftDz / 2,
         };
 
         const mats = {
@@ -221,9 +199,9 @@ const GarageArchitecture = memo(({ isWarmup, activeWingLabel, closeFrontDoor = f
 
     return (
         <group>
-            {/* Floor (flush with gate at z=0) */}
+            {/* Floor */}
             <mesh
-                position={[0, floorY, 0]}
+                position={[0, floorY, roomCenterZ]}
                 rotation={[-Math.PI / 2, 0, 0]}
                 geometry={geometries.floorCeiling}
                 material={materials.floor}
@@ -247,7 +225,7 @@ const GarageArchitecture = memo(({ isWarmup, activeWingLabel, closeFrontDoor = f
 
             {/* Ceiling */}
             <mesh
-                position={[0, floorY + height, 0]}
+                position={[0, floorY + height, roomCenterZ]}
                 rotation={[-Math.PI / 2, 0, 0]}
                 geometry={geometries.floorCeiling}
                 material={materials.ceiling}
@@ -260,13 +238,12 @@ const GarageArchitecture = memo(({ isWarmup, activeWingLabel, closeFrontDoor = f
                 material={materials.backWall}
             />
 
-            {/* Front wall joined flush to the gate (z=0), angled on the left to stay clear of the corridor */}
+            {/* Front wall (rectangular) with central doorway */}
             <group position={[0, 0, -0.05]}>
-                {/* Angled front-left wall from (-1.2, 0) to (-19, -8.8) */}
+                {/* Left of doorway */}
                 <SketchBox
-                    args={[geometries.frontLeftLen, height, 0.3]}
-                    position={[geometries.frontLeftMidX, roomCenterY, geometries.frontLeftMidZ]}
-                    rotation={[0, -geometries.frontLeftAngle, 0]}
+                    args={[width / 2 - 1.2, height, 0.3]}
+                    position={[-(width / 2 + 1.2) / 2, roomCenterY, 0]}
                     color="#efebe1"
                 />
                 {/* Right of doorway */}
@@ -293,15 +270,15 @@ const GarageArchitecture = memo(({ isWarmup, activeWingLabel, closeFrontDoor = f
 
             {/* Left & Right walls */}
             <mesh
-                position={[-width / 2, roomCenterY, -12.0 - geometries.leftWallLen / 2]}
+                position={[-width / 2, roomCenterY, roomCenterZ]}
                 rotation={[0, Math.PI / 2, 0]}
-                geometry={geometries.leftWall}
+                geometry={geometries.sideWall}
                 material={materials.wall}
             />
             <mesh
                 position={[width / 2, roomCenterY, roomCenterZ]}
                 rotation={[0, -Math.PI / 2, 0]}
-                geometry={geometries.rightWall}
+                geometry={geometries.sideWall}
                 material={materials.wall}
             />
 

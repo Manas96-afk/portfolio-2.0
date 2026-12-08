@@ -1278,13 +1278,15 @@ const DoorSection = ({
                     </mesh>
 
                     {/* === DOOR INTERIOR CORRIDOR + ROOM === */}
-                    {/* Always render, but pass showRoom prop for lazy loading giant room */}
-                    <RoomInterior
-                        label={label}
-                        showRoom={shouldRenderRoom}
-                        onReady={handleRoomReady}
-                        isExiting={isInsideRoom && isAnimating}
-                    />
+                    {/* DREAM GARAGE is mounted outside groupRef below so the room stays locked while the door still tilts/moves */}
+                    {label !== 'DREAM GARAGE' && (
+                        <RoomInterior
+                            label={label}
+                            showRoom={shouldRenderRoom}
+                            onReady={handleRoomReady}
+                            isExiting={isInsideRoom && isAnimating}
+                        />
+                    )}
 
                     {/* === DOOR PANEL (pivots for opening) === */}
                     {/* Pivot Z at 0.01 to be slightly behind frame but in front of wall if needed, or just flush */}
@@ -1401,6 +1403,20 @@ const DoorSection = ({
                     loop={false}
                 />
             </group>
+
+            {/* DREAM GARAGE: Mounted outside groupRef with locked rotation so the room stays stationary while the door moves freely */}
+            {label === 'DREAM GARAGE' && (
+                <group rotation={[0, side === 'left' ? BASE_ROTATION : -BASE_ROTATION, 0]}>
+                    <group position={[wallOffsetX, 0, 0]}>
+                        <RoomInterior
+                            label={label}
+                            showRoom={shouldRenderRoom}
+                            onReady={handleRoomReady}
+                            isExiting={isInsideRoom && isAnimating}
+                        />
+                    </group>
+                </group>
+            )}
         </group >
     );
 };
