@@ -105,10 +105,10 @@ const GalleryRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
 
     // Setup Paint Transition
     const { onBeforeCompile, animatePaint, resetPaint, uniformsData, updateRoomOrigin } = usePaintMaterial();
-    
+
     // Track transition state to disable interactions
     const [isTransitioning, setIsTransitioning] = useState(false);
-    
+
     // Track if user teleported into this room 
     const wasTeleportedRef = useRef(false);
     useEffect(() => {
@@ -128,7 +128,7 @@ const GalleryRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
                 resetPaint();
                 // Start the paint animation with a slight delay so it happens *during* fly-in
                 animatePaint(0.2, 2.5);
-                
+
                 // Re-enable interactions once painting finishes
                 setTimeout(() => {
                     setIsTransitioning(false);
@@ -235,7 +235,7 @@ const GalleryRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
             return `/textures/gallery/${name}_painted.webp`;
         });
     }, []);
-    
+
     useTexture(allLogos);
 
     // 1. Associate each project with its own textures
@@ -397,7 +397,7 @@ const GalleryRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
         floorMat.onBeforeCompile = onBeforeCompile;
         floorMat.transparent = true;
         floorMat.needsUpdate = true;
-        
+
         const ropeMat = new THREE.MeshBasicMaterial({ color: '#666666' });
         ropeMat.onBeforeCompile = onBeforeCompile;
         ropeMat.transparent = true;
@@ -810,8 +810,8 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
 
                     const isMobile = window.innerWidth < 768;
                     const targetX_World = 0;
-                    const targetY_World = isMobile ? -0.2 : 0.1;
-                    const targetZ_World = isMobile ? 0.5 : 1.5;
+                    const targetY_World = isMobile ? -0.2 : 0.62;
+                    const targetZ_World = isMobile ? 0.5 : 0.35;
 
                     const parentPos = cardRef.current.position;
                     const targetX = targetX_World - parentPos.x;
@@ -916,11 +916,10 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
                     }
 
                     timeline.to(paperRef.current.scale, {
-                        // Zoom so the project details are readable on open
-                        // (portrait phones keep a smaller zoom — they fit by width; desktop already has 1.3x card scale)
-                        x: isMobile ? 1.2 : 1.1,
-                        y: isMobile ? 1.2 : 1.1,
-                        z: isMobile ? 1.2 : 1.1,
+                        // Fit the entire card + OPEN button cleanly inside the viewport on open (mobile untouched)
+                        x: isMobile ? 1.0 : 0.82,
+                        y: isMobile ? 1.0 : 0.82,
+                        z: isMobile ? 1.0 : 0.82,
                         duration: 0.3,
                         ease: 'sine.out'
                     }, '-=0.4');
@@ -962,7 +961,7 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
             const p = paintProgress.value;
             // Instantly reveal if we teleported
             const expectedOpacity = p >= 1.0 ? 1.0 : THREE.MathUtils.clamp((p - 0.3) * 2.0, 0.0, 1.0);
-            
+
             if (textRef.current.fillOpacity !== expectedOpacity) {
                 const applyOpacity = (ref) => {
                     if (ref.current) {
@@ -1093,11 +1092,12 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
         cardRef.current.rotation.x = 0;
 
         // Visibility Check (fade out if too far) + responsive card scale across phone, tablet & laptop
+        // When selected/opened, return card scale smoothly to 1.0 so the detail view isn't over-zoomed/cropped
         const dist = Math.abs(displayX);
         const aspect = state.size.width / Math.max(state.size.height, 1);
-        const screenBoost = isMobile || aspect < 0.85 ? 1 : (aspect < 1.25 || state.size.width < 1024 ? 1.12 : 1.3);
-        const scale = THREE.MathUtils.clamp(1 - (dist / 50), 0.7, 1) * screenBoost;
-        cardRef.current.scale.setScalar(scale);
+        const screenBoost = isSelected ? 1 : (isMobile || aspect < 0.85 ? 1 : (aspect < 1.25 || state.size.width < 1024 ? 1.12 : 1.3));
+        const targetCardScale = THREE.MathUtils.clamp(1 - (dist / 50), 0.7, 1) * screenBoost;
+        cardRef.current.scale.lerp(_tempScale.setScalar(targetCardScale), 0.18);
     });
 
     return (
