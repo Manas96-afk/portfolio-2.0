@@ -95,6 +95,16 @@ export const GALLERY_PROJECTS = [
         painted: '/projects/manas-personal-website_painted.webp',
         techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/jslogo.webp', '/textures/gallery/csslogo.webp'],
     },
+    {
+        id: 'deep-cleaner',
+        title: 'DEEP CLEANER',
+        url: 'https://github.com/Manas96-afk/Deep_cleaner',
+        description:
+            'A Windows uninstaller and leftover cleaner that scans installed apps, disk leftovers, registry entries, and CLI/agent tools — with automatic registry backups before removal and report export.',
+        front: '/projects/deep_cleaner.webp',
+        painted: '/projects/deep_cleaner_painted.webp',
+        techStack: ['/textures/gallery/jslogo.webp', '/textures/gallery/csharplogo.webp'],
+    },
 ];
 
 // ============================================
