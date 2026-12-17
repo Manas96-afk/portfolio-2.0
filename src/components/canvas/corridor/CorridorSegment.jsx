@@ -28,7 +28,7 @@ const DOORS = [
         roomId: 'gallery',
         relativeZ: -18,
         side: 'left',
-        label: 'THE GALLERY',
+        label: 'PROJECT ROOM',
         icon: '◈',
         color: '#f5efe6'
     },
@@ -164,25 +164,45 @@ const CorridorSegment = ({
 
             {/* === DOOR SECTIONS (wall + door + label as one unit) === */}
             {/* Hidden during entrance animation for segment -1 */}
-            {!hideSegmentDoors && doors.map((door) => (
-                <DoorSection
-                    key={door.id}
-                    position={[
-                        door.x,
-                        0,
-                        zOffset + door.relativeZ + 2
-                    ]}
-                    side={door.side}
-                    label={door.label}
-                    roomId={door.roomId}
-                    icon={door.icon}
-                    color={door.color}
-                    enterDistance={door.enterDistance}
-                    onEnter={() => onDoorEnter?.(door.roomId)}
-                    setCameraOverride={setCameraOverride}
-                    segmentIndex={segmentIndex}
-                />
-            ))}
+            {!hideSegmentDoors && doors.map((door) => {
+                const isLeft = door.side === 'left';
+                const promptX = isLeft ? -WALL_X_OUTER + 0.04 : WALL_X_OUTER - 0.04;
+                const promptRotY = isLeft ? Math.PI / 2 : -Math.PI / 2;
+                const promptZ = zOffset + door.relativeZ + 4.7;
+                return (
+                    <group key={door.id}>
+                        <Text
+                            position={[promptX, 0.15, promptZ]}
+                            rotation={[0, promptRotY, 0]}
+                            font="/fonts/CabinSketch-Bold.ttf"
+                            fontSize={0.45}
+                            color="#262420"
+                            anchorX="center"
+                            anchorY="middle"
+                            maxWidth={3.6}
+                            textAlign="center"
+                        >
+                            {isLeft ? 'CLICK THIS DOOR →' : '← CLICK THIS DOOR'}
+                        </Text>
+                        <DoorSection
+                            position={[
+                                door.x,
+                                0,
+                                zOffset + door.relativeZ + 2
+                            ]}
+                            side={door.side}
+                            label={door.label}
+                            roomId={door.roomId}
+                            icon={door.icon}
+                            color={door.color}
+                            enterDistance={door.enterDistance}
+                            onEnter={() => onDoorEnter?.(door.roomId)}
+                            setCameraOverride={setCameraOverride}
+                            segmentIndex={segmentIndex}
+                        />
+                    </group>
+                );
+            })}
 
             {/* === LIGHTING === */}
             {/* pointLight removed for optimization as it didn't affect visuals significantly */}

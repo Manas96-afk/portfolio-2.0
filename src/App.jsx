@@ -13,6 +13,7 @@ import NavigationUI from './components/ui/NavigationUI';
 import GlobalOverlay from './components/ui/GlobalOverlay';
 import ScreenReaderOverlay from './components/ui/ScreenReaderOverlay';
 import DreamGarageHUD from './components/canvas/rooms/DreamGarage/DreamGarageHUD';
+import GalleryHoverHUD from './components/canvas/rooms/Gallery/GalleryHoverHUD';
 import { useDocumentMeta } from './hooks/useDocumentMeta';
 import posthog from 'posthog-js';
 import { loadContentData, preloadBrowserImage } from './hooks/useData';
@@ -161,7 +162,7 @@ function AppContent() {
   const [sceneReady, setSceneReady] = useState(false);
 
   // Use Performance Context
-  const { settings, downgradeTier, tier } = usePerformance();
+  const { settings, downgradeTier, tier, hasWebGL } = usePerformance();
 
   // Force initialize audio in the background on mount
   useEffect(() => {
@@ -173,6 +174,33 @@ function AppContent() {
       setSceneReady(true);
     });
   }, []);
+
+  if (!hasWebGL) {
+    return (
+      <div style={{
+        minHeight: '100dvh',
+        background: '#f6f3ec',
+        color: '#262420',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '24px',
+        textAlign: 'center',
+        fontFamily: "'Inter', sans-serif",
+      }}>
+        <h1 style={{ fontSize: '1.8rem', marginBottom: '0.5rem' }}>Manas Bandhu (@cnomo_editz)</h1>
+        <p style={{ maxWidth: '460px', color: '#4a463f', marginBottom: '1.25rem' }}>
+          Video Editor, Motion Designer & Web Developer. Your browser has 3D WebGL disabled or unavailable, so here are quick links to my work:
+        </p>
+        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
+          <a href="https://github.com/Manas96-afk" target="_blank" rel="noopener noreferrer" style={{ padding: '10px 16px', border: '2px solid #262420', borderRadius: '8px', color: '#262420', textDecoration: 'none', fontWeight: 600 }}>GitHub Projects</a>
+          <a href="https://www.youtube.com/@cnomo_editz" target="_blank" rel="noopener noreferrer" style={{ padding: '10px 16px', border: '2px solid #262420', borderRadius: '8px', color: '#262420', textDecoration: 'none', fontWeight: 600 }}>YouTube (@cnomo_editz)</a>
+          <a href="https://www.linkedin.com/in/manas-bandhu/" target="_blank" rel="noopener noreferrer" style={{ padding: '10px 16px', border: '2px solid #262420', borderRadius: '8px', color: '#262420', textDecoration: 'none', fontWeight: 600 }}>LinkedIn</a>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <AudioProvider>
@@ -221,7 +249,7 @@ function AppContent() {
                   onSceneReady={handleSceneReady}
                   performanceTier={tier}
                 />
-                <Preload all />
+                {tier !== 'LOW' && <Preload all />}
               </Suspense>
             </Canvas>
           </div>
@@ -234,6 +262,7 @@ function AppContent() {
               <PaperTransition />
               <ScreenReaderOverlay />
               <DreamGarageHUD />
+              <GalleryHoverHUD />
             </>
           )}
 

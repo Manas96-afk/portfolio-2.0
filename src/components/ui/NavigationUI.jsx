@@ -14,7 +14,7 @@ import '../../styles/NavigationUI.scss';
 // `id` is the teleport target (roomId), `zone` is the painted map layer it uses.
 const ROOMS = [
     { id: 'about', zone: 'about', label: 'Workshop', x: 43, y: 38 },     // Paper airplane (left side)
-    { id: 'gallery', zone: 'gallery', label: 'Gallery', x: 43, y: 72 },  // City buildings (bottom left)
+    { id: 'gallery', zone: 'gallery', label: 'Project Room', x: 43, y: 72 },  // City buildings (bottom left)
     { id: 'studio', zone: 'studio', label: 'Edited Videos', x: 57, y: 55 }, // Monitors stack (right side)
     { id: 'contact', zone: 'contact', label: 'Contact', x: 57, y: 25 },  // Pier/dock (top right)
 ];
@@ -30,7 +30,7 @@ const ZONE_OF_ROOM = {
 // Permanent text labels per map zone
 const ZONE_LABELS = {
     about: 'THE<br />WORKSHOP',
-    gallery: 'THE<br />GALLERY',
+    gallery: 'PROJECT<br />ROOM',
     contact: 'CONTACT',
     studio: 'EDITED<br />VIDEOS',
 };
@@ -473,6 +473,50 @@ const NavigationUI = () => {
                 isOpen={isAchievementsOpen}
                 onClose={() => setIsAchievementsOpen(false)}
             />
+
+            {/* Persistent Bottom-Right Sketch Social Dock */}
+            <div className="social-dock" aria-label="Social Links">
+                <a
+                    href="https://www.instagram.com/cnomo_editz"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="nav-btn social-btn"
+                    title="Instagram (@cnomo_editz)"
+                    aria-label="Instagram"
+                >
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="18" height="18" rx="5" ry="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.5" cy="6.5" r="0.8" fill="#1a1a1a" />
+                    </svg>
+                </a>
+                <a
+                    href="https://www.linkedin.com/in/manas-bandhu/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="nav-btn social-btn"
+                    title="LinkedIn (Manas Bandhu)"
+                    aria-label="LinkedIn"
+                >
+                    <svg viewBox="0 0 24 24">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                        <rect x="2" y="9" width="4" height="12" />
+                        <circle cx="4" cy="4" r="2" />
+                    </svg>
+                </a>
+                <a
+                    href="https://github.com/Manas96-afk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="nav-btn social-btn"
+                    title="GitHub (Manas96-afk)"
+                    aria-label="GitHub"
+                >
+                    <svg viewBox="0 0 24 24">
+                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                    </svg>
+                </a>
+            </div>
 
             {/* Overlay to close menus */}
             {(isMenuOpen || isAudioMenuOpen || isAchievementsOpen) && (

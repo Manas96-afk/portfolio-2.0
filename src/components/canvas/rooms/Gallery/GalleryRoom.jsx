@@ -930,6 +930,7 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
 
     const handleClick = (e) => {
         e.stopPropagation();
+        window.dispatchEvent(new CustomEvent('gallery:hover', { detail: null }));
         if (onClick) onClick(index);
     };
 
@@ -1108,6 +1109,11 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
                 if (isMobile || isTransitioning) return;
                 e.stopPropagation();
                 setHovered(true);
+                if (!isSelected && window.innerWidth >= 1024) {
+                    window.dispatchEvent(new CustomEvent('gallery:hover', {
+                        detail: { title: project.title, description: project.description }
+                    }));
+                }
 
                 // Brush reveal animation
                 if (materialRef.current && project.paintedTexture && !isSelected) {
@@ -1123,6 +1129,7 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
                 if (isMobile || isTransitioning) return;
                 e.stopPropagation();
                 setHovered(false);
+                window.dispatchEvent(new CustomEvent('gallery:hover', { detail: null }));
 
                 // Reverse brush reveal animation ONLY if NOT selected
                 if (materialRef.current && project.paintedTexture && !isSelected) {

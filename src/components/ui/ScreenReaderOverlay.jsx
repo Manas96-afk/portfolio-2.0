@@ -4,7 +4,7 @@ import '../../styles/ScreenReaderOverlay.scss';
 
 const NAV_ROOMS = [
     { id: 'about', label: 'The Workshop — My story, skills, and dev journey' },
-    { id: 'gallery', label: 'The Gallery — My projects and work' },
+    { id: 'gallery', label: 'Project Room — My projects and work' },
     { id: 'studio', label: 'Edited Videos — Video edits and motion work' },
     { id: 'dream-garage', label: 'Dream Garage — Dream machines and automotive collection' },
     { id: 'contact', label: "Let's Connect — Contact me" },
@@ -12,7 +12,7 @@ const NAV_ROOMS = [
 
 const ROOM_NAMES = {
     about: 'The Workshop',
-    gallery: 'The Gallery',
+    gallery: 'Project Room',
     studio: 'Edited Videos',
     contact: "Let's Connect",
     'dream-garage': 'Dream Garage',

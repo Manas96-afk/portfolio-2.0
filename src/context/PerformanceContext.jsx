@@ -49,13 +49,48 @@ export const usePerformance = () => {
   return context;
 };
 
+const detectWebGLCapabilities = () => {
+  try {
+    const canvas = document.createElement("canvas");
+    const gl =
+      canvas.getContext("webgl2", { failIfMajorPerformanceCaveat: false }) ||
+      canvas.getContext("webgl", { failIfMajorPerformanceCaveat: false }) ||
+      canvas.getContext("experimental-webgl", { failIfMajorPerformanceCaveat: false });
+
+    if (!gl) {
+      return { supported: false, isSoftware: true };
+    }
+
+    const debugInfo = gl.getExtension("WEBGL_debug_renderer_info");
+    const renderer = debugInfo
+      ? gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL)
+      : gl.getParameter(gl.RENDERER);
+
+    const isSoftware = /swiftshader|llvmpipe|lavapipe|software|microsoft basic render|mesa offscreen|subzero/i.test(
+      String(renderer || "")
+    );
+
+    // Explicitly release temporary context
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+
+    return { supported: true, isSoftware };
+  } catch {
+    return { supported: false, isSoftware: true };
+  }
+};
+
 export const PerformanceProvider = ({ children }) => {
   const [tier, setTier] = useState(TIERS.HIGH); // Default to HIGH, degrade if needed
+  const [hasWebGL, setHasWebGL] = useState(true);
   const [isDetecting, setIsDetecting] = useState(true);
 
   useEffect(() => {
     const detectTier = () => {
       let detectedTier = TIERS.HIGH;
+
+      // 0. Check WebGL availability & software/no-GPU rendering (e.g. SwiftShader, llvmpipe, Basic Render)
+      const webgl = detectWebGLCapabilities();
+      setHasWebGL(webgl.supported);
 
       // 1. Mobile Check
       const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
@@ -64,22 +99,20 @@ export const PerformanceProvider = ({ children }) => {
       }
 
       // 2. Hardware Concurrency (CPU Cores)
-      // Low-end devices usually have 4 or fewer cores
-      if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) {
-        detectedTier = isMobile ? TIERS.LOW : TIERS.MEDIUM;
+      // Dual-core or lower CPUs go straight to LOW tier for smooth framerate & fast load
+      if (navigator.hardwareConcurrency) {
+        if (navigator.hardwareConcurrency <= 2) {
+          detectedTier = TIERS.LOW;
+        } else if (navigator.hardwareConcurrency <= 4) {
+          detectedTier = isMobile ? TIERS.LOW : TIERS.MEDIUM;
+        }
       }
 
-      // 3. GPU/FPS Estimate (Simplistic)
-      // Override for very weak hardware or low RAM (<= 4GB)
-      if (navigator.deviceMemory && navigator.deviceMemory <= 4) {
+      // 3. GPU/RAM & No-GPU Software Renderer Override
+      if (webgl.isSoftware || (navigator.deviceMemory && navigator.deviceMemory <= 4)) {
         detectedTier = TIERS.LOW;
       }
-      
-      // Removed small screen heuristic because modern phones have CSS width < 430px (e.g. iPhone 15 Pro Max is 430px)
 
-      // console.log(
-      //   `[Performance] Detected Tier: ${detectedTier} | Cores: ${navigator.hardwareConcurrency} | Mobile: ${isMobile}`
-      // );
       setTier(detectedTier);
       setIsDetecting(false);
     };
@@ -99,6 +132,7 @@ export const PerformanceProvider = ({ children }) => {
   const value = {
     tier,
     settings: SETTINGS[tier],
+    hasWebGL,
     isDetecting,
     downgradeTier,
   };

@@ -43,7 +43,7 @@ const DOOR_ALIGN_X = 1.2;
 
 // Door texture mapping - maps label to texture file
 const DOOR_TEXTURES = {
-    'THE GALLERY': '/textures/corridor/doors/drzwiprojekty.webp',
+    'PROJECT ROOM': '/textures/corridor/doors/drzwiprojekty.webp',
     'EDITED VIDEOS': '/textures/corridor/doors/drzwisocial.webp',
     'THE ABOUT': '/textures/corridor/doors/drzwiabout.webp',
     "LET'S CONNECT": '/textures/corridor/doors/drzwikontakt.webp',
@@ -53,7 +53,7 @@ const DOOR_TEXTURES = {
 
 // Painted (colored) variants for brush-stroke reveal on hover
 const DOOR_PAINTED_TEXTURES = {
-    'THE GALLERY': '/textures/corridor/doors/drzwiprojekty_painted.webp',
+    'PROJECT ROOM': '/textures/corridor/doors/drzwiprojekty_painted.webp',
     'EDITED VIDEOS': '/textures/corridor/doors/drzwisocial_painted.webp',
     'THE ABOUT': '/textures/corridor/doors/drzwiabout_painted.webp',
     "LET'S CONNECT": '/textures/corridor/doors/drzwikontakt_painted.webp',
@@ -134,7 +134,7 @@ const DoorSection = ({
         if (roomId) return roomId;
 
         // Fallback for older code
-        if (label === 'THE GALLERY') return 'gallery';
+        if (label === 'PROJECT ROOM') return 'gallery';
         if (label === 'EDITED VIDEOS') return 'studio';
         if (label === 'THE ABOUT') return 'about';
         if (label === 'THE WORKSHOP') return 'about';
@@ -227,10 +227,10 @@ const DoorSection = ({
     // Load door textures - use the right texture based on label
     const isTouch = isTouchDevice();
     const dummyTex = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-    const doorTexturePath = DOOR_TEXTURES[label] || DOOR_TEXTURES['THE GALLERY'];
+    const doorTexturePath = DOOR_TEXTURES[label] || DOOR_TEXTURES['PROJECT ROOM'];
     const doorTexture = useTexture(isTouch ? dummyTex : doorTexturePath);
 
-    const doorPaintedTexturePath = DOOR_PAINTED_TEXTURES[label] || DOOR_PAINTED_TEXTURES['THE GALLERY'];
+    const doorPaintedTexturePath = DOOR_PAINTED_TEXTURES[label] || DOOR_PAINTED_TEXTURES['PROJECT ROOM'];
     const doorPaintedTexture = useTexture(doorPaintedTexturePath);
     const frameTexture = useTexture('/textures/corridor/doors/ramkasingledoors.webp');
     const handleTexture = useTexture(isTouch ? dummyTex : '/textures/corridor/doors/klamkadodrzwi.webp');
@@ -1144,7 +1144,7 @@ const DoorSection = ({
                         </mesh>
 
                         {/* === DYNAMIC TEXT FOR SIGNS === */}
-                        {label === 'THE GALLERY' && (
+                        {label === 'PROJECT ROOM' && (
                             <group position={[0, 0, 0.01]}>
                                 <Text
                                     font="/fonts/CabinSketch-Bold.ttf"
@@ -1154,7 +1154,7 @@ const DoorSection = ({
                                     anchorY="bottom"
                                     position={[0, -0.02, 0]}
                                 >
-                                    THE
+                                    PROJECT
                                 </Text>
                                 <Text
                                     font="/fonts/CabinSketch-Bold.ttf"
@@ -1164,7 +1164,7 @@ const DoorSection = ({
                                     anchorY="top"
                                     position={[0, +0.02, 0]}
                                 >
-                                    GALLERY
+                                    ROOM
                                 </Text>
                             </group>
                         )}

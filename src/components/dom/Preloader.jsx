@@ -250,16 +250,16 @@ const Preloader = ({ onComplete, ready }) => {
 
   useEffect(() => {
     const distance = targetProgress - displayProgressRef.current;
-    let duration = 0.5;
+    let duration = 0.25;
 
     if (distance > 60) {
-      duration = 1.5;
-    } else if (distance > 30) {
-      duration = 1.0;
-    } else if (distance > 10) {
-      duration = 0.6;
-    } else if (distance > 0) {
       duration = 0.4;
+    } else if (distance > 30) {
+      duration = 0.3;
+    } else if (distance > 10) {
+      duration = 0.22;
+    } else if (distance > 0) {
+      duration = 0.15;
     }
 
     gsap.to(trackerRef.current, {
@@ -325,29 +325,29 @@ const Preloader = ({ onComplete, ready }) => {
       }
     });
 
-    // 1. Quick pause before tear
-    tl.to({}, { duration: 0.1 });
+    // 1. Minimal pause before tear
+    tl.to({}, { duration: 0.04 });
 
-    // 2. Tear Apart
+    // 2. Tear Apart (snappy & GPU-composited)
     tl.to(leftHalfRef.current, {
       xPercent: -100,
       rotation: -2,
-      duration: 1.8,
+      duration: 0.95,
       ease: "power3.inOut"
     }, 'tear');
 
     tl.to(rightHalfRef.current, {
       xPercent: 100,
       rotation: 2,
-      duration: 1.8,
+      duration: 0.95,
       ease: "power3.inOut"
     }, 'tear');
 
     // 3. Fade container
     tl.to(containerRef.current, {
       opacity: 0,
-      duration: 0.5
-    }, '-=0.5');
+      duration: 0.25
+    }, '-=0.3');
   };
 
   if (isDone) return null;
@@ -364,7 +364,7 @@ const Preloader = ({ onComplete, ready }) => {
       <div
         className="preloader__half preloader__half--left"
         ref={leftHalfRef}
-        style={{ clipPath: leftClipPoly }}
+        style={{ clipPath: leftClipPoly, willChange: 'transform' }}
       >
         {/* Content: Percentage & Line */}
         <div className="preloader__percentage" style={percentageStyle}>
@@ -380,7 +380,7 @@ const Preloader = ({ onComplete, ready }) => {
       <div
         className="preloader__half preloader__half--right"
         ref={rightHalfRef}
-        style={{ clipPath: rightClipPoly }}
+        style={{ clipPath: rightClipPoly, willChange: 'transform' }}
       >
         {/* Content: Percentage & Line */}
         <div className="preloader__percentage" style={percentageStyle}>

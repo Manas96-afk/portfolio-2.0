@@ -228,7 +228,7 @@ export const AWARDS = {
 // SOCIALS — Contact room barrels
 // ============================================
 export const SOCIALS = [
-    { id: 'linkedin', label: 'LINKEDIN', url: 'https://www.linkedin.com/in/manasbandhu' },
+    { id: 'linkedin', label: 'LINKEDIN', url: 'https://www.linkedin.com/in/manas-bandhu/' },
     { id: 'github', label: 'GITHUB', url: 'https://github.com/Manas96-afk' },
     { id: 'x', label: 'X / TWITTER', url: 'https://x.com/manas_1303x' },
     { id: 'instagram', label: 'INSTAGRAM', url: 'https://www.instagram.com/manas_1303x/' },

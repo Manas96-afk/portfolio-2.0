@@ -1,4 +1,4 @@
-﻿// NavigationUI Styles - Raw Version (Placeholder Graphics)
+// NavigationUI Styles - Raw Version (Placeholder Graphics)
 // Awwwards 2026 Ready - Zero UI Approach
 
 .navigation-ui {
@@ -9,10 +9,50 @@
 
     // All interactive elements need pointer-events
     button,
+    a,
+    .social-dock,
     .map-panel,
     .audio-panel,
     .menu-overlay {
         pointer-events: auto;
+    }
+
+    .social-dock {
+        position: fixed;
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 105;
+
+        .social-btn {
+            width: 44px;
+            height: 46px;
+            padding-top: 0;
+            text-decoration: none;
+
+            svg {
+                width: 20px;
+                height: 20px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            right: 10px;
+            bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+            gap: 7px;
+
+            .social-btn {
+                width: 38px;
+                height: 40px;
+
+                svg {
+                    width: 17px;
+                    height: 17px;
+                }
+            }
+        }
     }
 }
 

@@ -22,7 +22,7 @@ const ROOM_CONFIG = {
 };
 
 const SUBTITLES = {
-    'THE GALLERY': 'Explore my creative projects',
+    'PROJECT ROOM': 'Explore my creative projects',
     'EDITED VIDEOS': 'My video edits & motion work',
     'THE WORKSHOP': 'Skills, tools & dev journey',
     'DEV DIARY': 'My development journey',
@@ -34,7 +34,7 @@ const SUBTITLES = {
 const NATURAL_TILE_W = (1582 / 94) * 0.15;
 
 // Rooms rendered by a dedicated component (all others fall back to the generic shell)
-const CUSTOM_ROOM_LABELS = ['THE GALLERY', 'EDITED VIDEOS', 'THE WORKSHOP', 'THE ABOUT', "LET'S CONNECT", 'DREAM GARAGE'];
+const CUSTOM_ROOM_LABELS = ['PROJECT ROOM', 'EDITED VIDEOS', 'THE WORKSHOP', 'THE ABOUT', "LET'S CONNECT", 'DREAM GARAGE'];
 
 /**
  * RoomInterior Component
@@ -129,7 +129,7 @@ const RoomInterior = memo(({ label, showRoom, onReady, isExiting }) => {
         roomBackWall: new THREE.PlaneGeometry(roomWidth, roomHeight)
     }), []);
 
-    const isGallery = label === 'THE GALLERY';
+    const isGallery = label === 'PROJECT ROOM';
 
     // Trigger onReady for generic rooms (which don't have their own component to do it)
     useEffect(() => {
