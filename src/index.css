@@ -13,6 +13,28 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Anti-copy protection across UI (inputs/textareas remain editable) */
+html,
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+img,
+canvas,
+svg {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
 a {
   font-weight: 500;
   color: #646cff;

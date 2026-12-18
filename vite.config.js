@@ -6,4 +6,12 @@ import { generateSeoHtml } from './seo-plugin.js';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), viteCompression(), generateSeoHtml()],
+  esbuild: {
+    drop: ['debugger'],
+    legalComments: 'none',
+  },
+  build: {
+    sourcemap: false,
+    minify: 'esbuild',
+  },
 })

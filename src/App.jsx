@@ -137,6 +137,64 @@ const PaperSceneBackground = () => {
   return null;
 };
 
+const ContentSecurityGuard = () => {
+  useEffect(() => {
+    const isEditable = (target) =>
+      target instanceof HTMLElement &&
+      (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+
+    const onContextMenu = (e) => {
+      if (!isEditable(e.target)) {
+        e.preventDefault();
+      }
+    };
+
+    const onCopyCut = (e) => {
+      if (!isEditable(e.target)) {
+        e.preventDefault();
+      }
+    };
+
+    const onDragStart = (e) => {
+      if (!isEditable(e.target)) {
+        e.preventDefault();
+      }
+    };
+
+    const onKeyDown = (e) => {
+      if (!import.meta.env.PROD) return;
+      const key = e.key?.toLowerCase();
+      const mod = e.ctrlKey || e.metaKey;
+
+      // Block DevTools, View Source, Save Page, Print in production
+      if (
+        e.key === 'F12' ||
+        (mod && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) ||
+        (mod && (key === 'u' || key === 's' || key === 'p'))
+      ) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
+
+    document.addEventListener('contextmenu', onContextMenu);
+    document.addEventListener('copy', onCopyCut);
+    document.addEventListener('cut', onCopyCut);
+    document.addEventListener('dragstart', onDragStart);
+    window.addEventListener('keydown', onKeyDown, true);
+
+    return () => {
+      document.removeEventListener('contextmenu', onContextMenu);
+      document.removeEventListener('copy', onCopyCut);
+      document.removeEventListener('cut', onCopyCut);
+      document.removeEventListener('dragstart', onDragStart);
+      window.removeEventListener('keydown', onKeyDown, true);
+    };
+  }, []);
+
+  return null;
+};
+
 // Bridge component to use hooks inside SceneProvider
 // Handles dynamic meta tags + deep link auto-teleport
 function DocumentMetaBridge() {
@@ -207,6 +265,7 @@ function AppContent() {
       <SceneProvider>
         <DocumentMetaBridge />
         <GlobalAudioEnabler />
+        <ContentSecurityGuard />
         <div className="app">
           {/* Full screen 3D Canvas */}
           <div className="canvas-wrapper">
