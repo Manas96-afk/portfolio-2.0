@@ -930,6 +930,7 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
 
     const handleClick = (e) => {
         e.stopPropagation();
+        window.__GALLERY_CENTERED_IDX = null;
         window.dispatchEvent(new CustomEvent('gallery:hover', { detail: null }));
         if (onClick) onClick(index);
     };
@@ -1096,9 +1097,20 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
         // When selected/opened, return card scale smoothly to 1.0 so the detail view isn't over-zoomed/cropped
         const dist = Math.abs(displayX);
         const aspect = state.size.width / Math.max(state.size.height, 1);
-        const screenBoost = isSelected ? 1 : (isMobile || aspect < 0.85 ? 1 : (aspect < 1.25 || state.size.width < 1024 ? 1.12 : 1.3));
+        const isSmallViewport = isMobile || state.size.width < 1024;
+        const screenBoost = isSelected ? 1 : (isMobile || aspect < 0.85 ? 1.24 : (aspect < 1.25 || state.size.width < 1024 ? 1.22 : 1.3));
         const targetCardScale = THREE.MathUtils.clamp(1 - (dist / 50), 0.7, 1) * screenBoost;
         cardRef.current.scale.lerp(_tempScale.setScalar(targetCardScale), 0.18);
+
+        // Phone/tablet auto-preview: show description of whichever card is centered on screen
+        if (isSmallViewport && !isSelected && !isTransitioning && dist < GAP * 0.42) {
+            if (window.__GALLERY_CENTERED_IDX !== index) {
+                window.__GALLERY_CENTERED_IDX = index;
+                window.dispatchEvent(new CustomEvent('gallery:hover', {
+                    detail: { title: project.title, description: project.description }
+                }));
+            }
+        }
     });
 
     return (
