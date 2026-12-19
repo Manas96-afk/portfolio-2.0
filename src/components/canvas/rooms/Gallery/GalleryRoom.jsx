@@ -449,6 +449,19 @@ const GalleryRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
         return shape;
     }, []);
 
+    useEffect(() => {
+        const hasSel = selectedCard !== null;
+        window.__GALLERY_HAS_SELECTION = hasSel;
+        if (hasSel) {
+            window.__GALLERY_CENTERED_IDX = null;
+            window.dispatchEvent(new CustomEvent('gallery:hover', { detail: null }));
+        }
+        return () => {
+            window.__GALLERY_HAS_SELECTION = false;
+            window.__GALLERY_CENTERED_IDX = null;
+        };
+    }, [selectedCard]);
+
     return (
         <group ref={groupRef}>
             {!isWarmup && (
@@ -1103,7 +1116,7 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
         cardRef.current.scale.lerp(_tempScale.setScalar(targetCardScale), 0.18);
 
         // Phone/tablet auto-preview: show description of whichever card is centered on screen
-        if (isSmallViewport && !isSelected && !isTransitioning && dist < GAP * 0.42) {
+        if (isSmallViewport && !window.__GALLERY_HAS_SELECTION && !isSelected && !isTransitioning && dist < GAP * 0.42) {
             if (window.__GALLERY_CENTERED_IDX !== index) {
                 window.__GALLERY_CENTERED_IDX = index;
                 window.dispatchEvent(new CustomEvent('gallery:hover', {
@@ -1121,7 +1134,7 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
                 if (isMobile || isTransitioning) return;
                 e.stopPropagation();
                 setHovered(true);
-                if (!isSelected && window.innerWidth >= 1024) {
+                if (!window.__GALLERY_HAS_SELECTION && !isSelected && window.innerWidth >= 1024) {
                     window.dispatchEvent(new CustomEvent('gallery:hover', {
                         detail: { title: project.title, description: project.description }
                     }));
