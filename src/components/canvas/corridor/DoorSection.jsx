@@ -19,8 +19,8 @@ const DOOR_Z_SPAN = 4;
 const CORRIDOR_HEIGHT = 3.5;
 
 const DOOR_AUDIO_SETTINGS = {
-    hoverVolume: 0.8, // Volume for "uchyleniedrzwi" (hovering the door)
-    openVolume: 0.2,  // Volume for "otwarciedrzwi" (opening the door fully)
+    hoverVolume: 0.8, // Volume for door-creak (hovering the door)
+    openVolume: 0.2,  // Volume for door-open (opening the door fully)
     closeVolume: 0.2, // Volume when door closes (playing same sound reversed/again)
     distance: 3,      // Reference distance for spatial audio before it starts dropping off
     rolloff: 2,       // How fast the sound fades away (exponential)
@@ -60,7 +60,6 @@ const DOOR_PAINTED_TEXTURES = {
     'THE WORKSHOP': '/textures/corridor/doors/drzwiabout_painted.webp',
     'DREAM GARAGE': '/textures/corridor/doors/drzwiabout_painted.webp',
 };
-
 
 /**
  * DoorSection Component
@@ -1030,13 +1029,7 @@ const DoorSection = ({
 
                 {/* === ARROW DECORATION === */}
                 {/* Pointing to door. Left arrow. */}
-                {/* ===================================================
-                    REGULACJA STRZAŁKI LEWEJ:
-                    position={[wallOffsetX - 0.9, 0, 0.02]}
-                      - wallOffsetX - 0.9 → odległość od środka drzwi (zwiększ 0.9 = dalej od drzwi)
-                      - Y = 0             → wysokość (0 = środek ściany, + = wyżej, - = niżej)
-                    scale={[0.5, 0.5, 1]} → rozmiar strzałki
-                    =================================================== */}
+                
                 <mesh
                     position={[wallOffsetX - 1.1, 0, 0.02]}
                     rotation={[0, 0, 0]}
@@ -1053,13 +1046,7 @@ const DoorSection = ({
                 </mesh>
 
                 {/* === ARROW DECORATION (RIGHT, MIRRORED) === */}
-                {/* ===================================================
-                    REGULACJA STRZAŁKI PRAWEJ:
-                    position={[wallOffsetX + 0.9, -0.3, 0.02]}
-                      - wallOffsetX + 0.9 → odległość od środka drzwi (prawa strona)
-                      - Y = -0.3          → trochę niżej niż lewa strzałka
-                    scale={[-0.5, 0.5, 1]} → ujemny X = lustrzane odbicie
-                    =================================================== */}
+                
                 <mesh
                     position={[wallOffsetX + 1.1, -0.3, 0.02]}
                     rotation={[0, 0, 0]}
@@ -1095,12 +1082,10 @@ const DoorSection = ({
                     />
                 </mesh>
 
-                {/* === THRESHOLD STRIPE (Próg przy drzwiach bocznych) === */}
+                
                 {(() => {
-                    // Próg leży na podłodze, prostopadle do ściany bocznej
-                    // Szerokość progu = szerokość otworu drzwiowego (~1.1)
-                    const THRESH_W = 1.1;   // Szerokość (wzdłuż X lokalnego = wzdłuż ściany)
-                    const THRESH_D = 0.15;  // Głębokość (wzdłuż Z lokalnego = w głąb korytarza)
+                    const THRESH_W = 1.1;
+                    const THRESH_D = 0.15;
                     const threshTex = baseboardTexture.clone();
                     threshTex.needsUpdate = true;
                     threshTex.wrapS = threshTex.wrapT = THREE.RepeatWrapping;
@@ -1127,11 +1112,7 @@ const DoorSection = ({
                 <group position={[wallOffsetX, -0.4, 0]}>
                     {/* === TEXTURED SIGN === */}
                     <group position={[0, doorHeight / 2 + 0.45, 0.08]}>
-                        {/* 
-                            WIELKOŚĆ TABLICZKI (SIGN SIZE):
-                            Zmień liczby w args={[Szerokość, Wysokość]}
-                            Obecnie: 1.3 szerokości, 0.65 wysokości
-                        */}
+                        
                         <mesh>
                             {/* Adjusted size for the signs - assuming rectangular aspect ratio */}
                             <planeGeometry args={[1.3, 0.65]} />
@@ -1381,7 +1362,7 @@ const DoorSection = ({
                 {/* SPATIAL AUDIO NODES (Attached slightly in front of the door) */}
                 <PositionalAudio
                     ref={hoverAudioRef}
-                    url="/sounds/uchyleniedrzwi.mp3"
+                    url="/sounds/door-creak.mp3"
                     distanceModel="exponential"
                     rolloffFactor={DOOR_AUDIO_SETTINGS.rolloff}
                     refDistance={DOOR_AUDIO_SETTINGS.distance}
@@ -1389,7 +1370,7 @@ const DoorSection = ({
                 />
                 <PositionalAudio
                     ref={openAudioRef}
-                    url="/sounds/otwarciedrzwi.mp3"
+                    url="/sounds/door-open.mp3"
                     distanceModel="exponential"
                     rolloffFactor={DOOR_AUDIO_SETTINGS.rolloff}
                     refDistance={DOOR_AUDIO_SETTINGS.distance}
@@ -1397,7 +1378,7 @@ const DoorSection = ({
                 />
                 <PositionalAudio
                     ref={closeAudioRef}
-                    url="/sounds/zamknieciedrzwi.mp3"
+                    url="/sounds/door-close.mp3"
                     distanceModel="exponential"
                     rolloffFactor={DOOR_AUDIO_SETTINGS.rolloff}
                     refDistance={DOOR_AUDIO_SETTINGS.distance}

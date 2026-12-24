@@ -12,8 +12,6 @@ import { CORRIDOR_PALETTE } from '../../../config/corridorPalette';
 // Use same font as App.jsx preload (Inter) - works reliably
 const FONT_URL = 'https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff';
 
-
-
 /**
  * EntranceDoors Component - 3D Entrance to the Corridor
  * 
@@ -61,7 +59,6 @@ const EntranceDoors = ({
         setIsMobile(isTouchDevice() || window.innerWidth < 1000);
     }, []);
 
-    // Dla hooków tekstur musimy obliczyć to raz na starcie
     const isMobileDevice = typeof window !== 'undefined' && (isTouchDevice() || window.innerWidth < 1000);
     const dummyTex = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
@@ -238,8 +235,6 @@ const EntranceDoors = ({
 
     // ... (lines omitted)
 
-
-
     // Door dimensions - calculated from texture proportions (332x848 = 1:2.55)
     // Door dimensions - calculated from texture proportions (332x848 = 1:2.55)
     const doorWidth = 0.94;
@@ -260,10 +255,7 @@ const EntranceDoors = ({
     const topWallCenterY = doorBottomY + doorHeight + topWallHeight / 2;
     const sideWallWidth = (corridorWidth - doorOpeningWidth) / 2;
 
-
-
     // Cat Interaction State
-
 
     // Handle click
     const handleClick = (e) => {
@@ -477,8 +469,6 @@ const EntranceDoors = ({
         });
     };
 
-
-
     // --- Cat Eye Tracking Logic ---
     useFrame((state) => {
         if (!leftPupilRef.current || !rightPupilRef.current) return;
@@ -562,8 +552,6 @@ const EntranceDoors = ({
         }
     });
 
-
-
     // Helper for window hover
     const handleWindowEnter = (e) => {
         e.stopPropagation();
@@ -582,7 +570,6 @@ const EntranceDoors = ({
 
     const facadeYOffset = -1.65;
 
-
     const pathWidth = frameWidth + 0.4;
     // New texture is 1005x2317 (approx 1:2.3 ratio). 
     // Width 2.44 * 2.3 = ~5.6 height.
@@ -592,7 +579,7 @@ const EntranceDoors = ({
         <group ref={groupRef} position={[position[0], 0, position[2]]}>
 
             {/* === STONE PATH FLOOR (On Top - in front of entrance) === */}
-            {/* WYSOKOŚĆ STONE PATH: zmień 'floorY + 0.02' - większa liczba = wyżej */}
+            
             <mesh
                 position={[0, floorY + 0.02, pathLength / 2]}
                 rotation={[-Math.PI / 2, 0, 0]}
@@ -603,7 +590,6 @@ const EntranceDoors = ({
                     transparent={true}
                 />
             </mesh>
-
 
             {/* LEFT WALL PANEL */}
             <mesh position={[-(doorOpeningWidth / 2 + sideWallWidth / 2), wallCenterY, 0]}>
@@ -624,13 +610,9 @@ const EntranceDoors = ({
             </mesh>
 
             {/* === BRICK FACADE === */}
-            {/* 
-                DOSTOSOWANIE OBRAZKA (TEXTURE ADJUSTMENT):
-                1. args={[Szerokość, Wysokość]} - Rozmiar obrazka
-                2. facadeYOffset - Przesunięcie góra/dół (np. -1 obniży, 1 podwyższy)
-            */}
+            
             <mesh position={[0, wallCenterY + facadeYOffset + 1.65, 0.15]}>
-                {/* args={[Szerokość, Wysokość]} - Zmieniaj te liczby (np. 7, 8) */}
+                
                 <planeGeometry args={[16., 8]} />
                 <meshBasicMaterial color={CORRIDOR_PALETTE.propPeach}
                     map={bricksTexture}
@@ -887,7 +869,7 @@ const EntranceDoors = ({
 
                     {/* Quote Text */}
                     {/* ROZMIAR TEKSTU: fontSize - mniejsza = mniejszy tekst */}
-                    {/* ZAWIJANIE: maxWidth - mniejsza = wcześniejsze zawijanie */}
+                    
                     <Text
                         position={[0, 0.1, 0.01]}
                         fontSize={0.07}
@@ -954,10 +936,6 @@ const EntranceDoors = ({
             >
                 BUG FIXED!
             </Text>
-
-
-
-
 
             {/* TREE & MOUSE (Left Side) */}
             <group position={[-2.9, floorY + 2.7, 1]}>

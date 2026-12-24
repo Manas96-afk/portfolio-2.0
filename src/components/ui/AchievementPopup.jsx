@@ -16,7 +16,6 @@ const AchievementPopup = () => {
     const isCompleted = activePopup.status === 'completed';
     const isHiding = activePopup.status === 'hiding';
 
-    // Specjalna logika dla corridor_enter (pytanie o dźwięk)
     const isSoundPrompt = activePopup.id === 'corridor_enter';
 
     return (
@@ -69,8 +68,6 @@ const AchievementPopup = () => {
                                     if (isMuted !== willMute) toggleMute();
                                     if (getBgmMuted() !== willMute) toggleBgmMute();
 
-                                    // 2. Wymuszamy fizyczne zjechanie pasków głośności, 
-                                    // żeby menu się zsynchronizowało z ustawieniami z wejścia
                                     if (willMute) {
                                         setGlobalVolume(0);
                                         setMusicVolume(0);

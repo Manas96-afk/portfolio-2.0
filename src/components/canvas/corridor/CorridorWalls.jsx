@@ -80,13 +80,10 @@ const CorridorWalls = ({ zStart = 10, length = 80, doorPositions = [], zClip = 1
     const corridorHeight = 3.5;
 
     // =============================================
-    // USTAWIENIA PODŁOGI (FLOOR SETTINGS)
     // =============================================
-    // Tekstura kawałka podłogi - ręcznie rysowane deski
     const floorTexture = useTexture('/textures/corridor/kawalekpodlogi.webp');
     floorTexture.wrapS = floorTexture.wrapT = THREE.ClampToEdgeWrapping;
 
-    // Tekstura listwy przypodłogowej (baseboards)
     // Wymiary obrazka: 1582 x 94 px → aspect ratio 16.83:1
     const baseboardTexture = useTexture('/textures/corridor/texturadoprogow.webp');
     baseboardTexture.wrapS = baseboardTexture.wrapT = THREE.RepeatWrapping;
@@ -110,11 +107,7 @@ const CorridorWalls = ({ zStart = 10, length = 80, doorPositions = [], zClip = 1
     if (effectiveLength <= 0) return null;
 
     // =============================================
-    // REGULACJA PRZYCIĘCIA LISTWY PRZY DRZWIACH
     // =============================================
-    // O ile (w unitach 3D) skrócić listwę z każdej strony przy ramce drzwi.
-    // Zwiększ wartość → większa przerwa między listwą a drzwiami.
-    // Zmniejsz wartość → listwa bliżej drzwi (może najeżdżać na ramkę).
     const BASEBOARD_DOOR_MARGIN = 0.5;
 
     // Helper to generate wall segments for a side ('left' or 'right')
@@ -155,7 +148,6 @@ const CorridorWalls = ({ zStart = 10, length = 80, doorPositions = [], zClip = 1
                     rotation: [0, isLeft ? Math.PI / 2 : -Math.PI / 2, 0],
                     width: segLength,
                     isLeft,
-                    // Ten segment kończy się przy drzwiach (od strony niższego Z)
                     trimLowZ: true
                 });
             }
@@ -252,7 +244,6 @@ const CorridorWalls = ({ zStart = 10, length = 80, doorPositions = [], zClip = 1
                 rotation: [0, isLeft ? Math.PI / 2 : -Math.PI / 2, 0],
                 width: segLength,
                 isLeft,
-                // Ten segment zaczyna się zaraz po drzwiach (od strony wyższego Z)
                 trimHighZ: currentZ !== effectiveStart
             });
         }
@@ -265,38 +256,24 @@ const CorridorWalls = ({ zStart = 10, length = 80, doorPositions = [], zClip = 1
 
     return (
         <group>
-            {/* =============================================
-                PODŁOGA - Kafelki (FLOOR TILES)
-                =============================================
-                Każdy kafelek jest płaskim plane z teksturą kawalekpodlogi.png
-                Co drugi kafelek jest obrócony o 180° i lustrzanie odbity
-                żeby fajnie się łączyły ze sobą.
-                
-                USTAWIENIA DO RĘCZNEJ REGULACJI:
-                - TILE_LENGTH: długość jednego kafelka (w unitach 3D)
-                - TILE_WIDTH: szerokość (powinna pasować do korytarza = 7)
-                - FLOOR_START_OFFSET: przesunięcie startu podłogi
-            */}
+            
             {(() => {
-                // ===== REGULACJA KAFELKÓW PODŁOGI =====
-                const TILE_LENGTH = 10;          // Długość jednego kafelka wzdłuż korytarza
-                const CENTER_WIDTH = 5;          // Szerokość środkowego pasa (węższe deski = ładniej)
-                const SIDE_WIDTH = 1;            // Szerokość bocznych pasów po lewej i prawej
-                const FLOOR_START_OFFSET = 2;    // Offset startu (+ = dalej, - = bliżej kamery)
+                const TILE_LENGTH = 10;
+                const CENTER_WIDTH = 5;
+                const SIDE_WIDTH = 1;
+                const FLOOR_START_OFFSET = 2;
 
-                // Przycięte tekstury do bocznych pasów (ta sama skala co środek, nie rozciągnięte!)
-                // UV repeat = jaki ułamek tekstury pokazać (SIDE_WIDTH / CENTER_WIDTH)
                 const uvFraction = SIDE_WIDTH / CENTER_WIDTH; // np. 1/5 = 0.2 → 20% tekstury
 
                 const leftSideTexture = floorTexture.clone();
                 leftSideTexture.needsUpdate = true;
-                leftSideTexture.repeat.set(1, uvFraction);    // Pełna długość, przycięta szerokość
-                leftSideTexture.offset.set(0, 0);             // Lewa krawędź tekstury
+                leftSideTexture.repeat.set(1, uvFraction);
+                leftSideTexture.offset.set(0, 0);
 
                 const rightSideTexture = floorTexture.clone();
                 rightSideTexture.needsUpdate = true;
                 rightSideTexture.repeat.set(1, uvFraction);
-                rightSideTexture.offset.set(0, 1 - uvFraction); // Prawa krawędź tekstury
+                rightSideTexture.offset.set(0, 1 - uvFraction);
 
                 const tiles = [];
                 const floorY = -corridorHeight / 2;
@@ -309,7 +286,6 @@ const CorridorWalls = ({ zStart = 10, length = 80, doorPositions = [], zClip = 1
                     const globalTileIndex = Math.round(tileZ / TILE_LENGTH);
                     const isMirrored = Math.abs(globalTileIndex) % 2 === 1;
 
-                    // --- Środkowy pas podłogi ---
                     tiles.push(
                         <mesh
                             key={`floor-center-${tileZ.toFixed(1)}`}
@@ -327,7 +303,6 @@ const CorridorWalls = ({ zStart = 10, length = 80, doorPositions = [], zClip = 1
                         </mesh>
                     );
 
-                    // --- Lewy pas podłogi (przycięta tekstura, nie rozciągnięta!) ---
                     tiles.push(
                         <mesh
                             key={`floor-left-${tileZ.toFixed(1)}`}
@@ -345,7 +320,6 @@ const CorridorWalls = ({ zStart = 10, length = 80, doorPositions = [], zClip = 1
                         </mesh>
                     );
 
-                    // --- Prawy pas podłogi (przycięta tekstura, nie rozciągnięta!) ---
                     tiles.push(
                         <mesh
                             key={`floor-right-${tileZ.toFixed(1)}`}
@@ -367,7 +341,6 @@ const CorridorWalls = ({ zStart = 10, length = 80, doorPositions = [], zClip = 1
                 }
                 return tiles;
             })()}
-
 
             {/* Ceiling with texture - alternating tiles for seamless pattern */}
             {(() => {
@@ -434,26 +407,14 @@ const CorridorWalls = ({ zStart = 10, length = 80, doorPositions = [], zClip = 1
                     // =============================================
                     // PRZYCINANIE LISTWY PRZY DRZWIACH
                     // =============================================
-                    // Listwa jest węższa o BASEBOARD_DOOR_MARGIN z każdej strony
-                    // gdzie segment sąsiaduje z drzwiami (trimStart / trimEnd).
-                    // Środek listwy jest przesunięty, żeby wyrównać do ściany.
-                    // trimHighZ = przytnij od strony wyższego Z (gdzie zaczyna się wnęka drzwi)
-                    // trimLowZ  = przytnij od strony niższego Z  (gdzie kończy się wnęka drzwi)
                     const bbMarginHighZ = seg.trimHighZ ? BASEBOARD_DOOR_MARGIN : 0;
                     const bbMarginLowZ = seg.trimLowZ ? BASEBOARD_DOOR_MARGIN : 0;
                     const bbWidth = seg.width - bbMarginHighZ - bbMarginLowZ;
 
-                    // Przesunięcie środka listwy wzdłuż osi lokalnej (X w przestrzeni grupy)
-                    // Segment jest obrócony, więc lokalna oś X = wzdłuż ściany.
-                    // Po rotacji +PI/2 (lewa ściana): lokalna oś +X → świat -Z (niższy Z)
-                    // Po rotacji -PI/2 (prawa ściana): lokalna oś +X → świat +Z (wyższy Z)
-                    // Dlatego offset jest odwrócony między lewą a prawą ścianą.
                     let bbOffsetX;
                     if (seg.isLeft) {
-                        // +X lokalny = -Z świat = strona lowZ
                         bbOffsetX = (bbMarginLowZ - bbMarginHighZ) / 2;
                     } else {
-                        // +X lokalny = +Z świat = strona highZ
                         bbOffsetX = (bbMarginHighZ - bbMarginLowZ) / 2;
                     }
 
@@ -469,7 +430,7 @@ const CorridorWalls = ({ zStart = 10, length = 80, doorPositions = [], zClip = 1
                                 />
                             </mesh>
 
-                            {/* Baseboard (Listwa przypodłogowa) - przycięta przy drzwiach */}
+                            
                             <mesh position={[bbOffsetX, -corridorHeight / 2 + 0.075, 0.01]}>
                                 <planeGeometry args={[bbWidth, 0.15]} />
                                 <meshBasicMaterial color={CORRIDOR_PALETTE.baseboard}
@@ -481,8 +442,6 @@ const CorridorWalls = ({ zStart = 10, length = 80, doorPositions = [], zClip = 1
                         </group>
                     );
                 })}
-
-
 
             {/* Baseboards (Approximated or skip for complex geo for now) */}
             {/* Simplified: Just skip baseboards on zigzag for MVP efficiency */}

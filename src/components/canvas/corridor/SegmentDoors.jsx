@@ -8,8 +8,8 @@ import { CORRIDOR_PALETTE } from '../../../config/corridorPalette';
 
 // Global settings for automatic segment doors audio
 const SEGMENT_DOOR_AUDIO_SETTINGS = {
-    openVolume: 0.15, // Volume for "otwarciedrzwi"
-    closeVolume: 0.15,// Volume for "zamknieciedrzwi"
+    openVolume: 0.15, // Volume for door-open
+    closeVolume: 0.15,// Volume for door-close
     distance: 4,      // Reference distance for spatial audio
     rolloff: 2,       // Dropoff factor
     closeDelay: 0.5   // Seconds to wait before playing close sound
@@ -162,11 +162,7 @@ const SegmentDoors = ({
                 <meshBasicMaterial color={CORRIDOR_PALETTE.wallDoor} map={wallTexture} roughness={0.95} />
             </mesh>
             {/* Decoration Left (Idea Process) */}
-            {/* 
-                EDYCJA GRAFIKI LEWEJ (Idea):
-                - rotation={[x, y, z]} -> Obrót (np. z = 0.1 to lekki przechył)
-                - args={[Szerokość, Wysokość]} -> Rozmiar
-            */}
+            
             <mesh
                 position={[-(doorOpeningWidth / 2 + sideWallWidth / 2), wallCenterY, 0.07]}
                 rotation={[0, 0, 0.05]}
@@ -328,23 +324,18 @@ const SegmentDoors = ({
                 distance={6}
                 decay={2}
             /> */}
-            {/* === THRESHOLD STRIPE (Próg przy drzwiach) === */}
+            
             {(() => {
                 // =============================================
-                // REGULACJA PROGU PRZY DRZWIACH KOŃCOWYCH
                 // =============================================
-                // THRESHOLD_DEPTH  → grubość progu (wzdłuż Z korytarza)
-                // THRESHOLD_WIDTH  → szerokość progu (wzdłuż X korytarza)
                 const THRESHOLD_DEPTH = 0.15;
                 const THRESHOLD_WIDTH = frameWidth + 0.1;
 
                 const threshTex = baseboardTexSrc.clone();
                 threshTex.needsUpdate = true;
                 threshTex.wrapS = threshTex.wrapT = THREE.RepeatWrapping;
-                threshTex.rotation = 0; // Brak rotacji - tekstura idzie wzdłuż X
+                threshTex.rotation = 0;
                 threshTex.offset.set(0, 0);
-                // Naturalny kafelek: 1582x94px przy wysokości 0.15 → szerokość ~2.524 units
-                // Dla progu: powtarzamy wzdłuż X (szerokość), 1 raz wzdłuż Z (głębokość)
                 threshTex.repeat.set(THRESHOLD_WIDTH / NATURAL_TILE_W, 1);
 
                 return (
@@ -397,7 +388,7 @@ const SegmentDoors = ({
             {/* SPATIAL AUDIO NODES */}
             <PositionalAudio
                 ref={openAudioRef}
-                url="/sounds/otwarciedrzwi.mp3"
+                url="/sounds/door-open.mp3"
                 distanceModel="exponential"
                 rolloffFactor={SEGMENT_DOOR_AUDIO_SETTINGS.rolloff}
                 refDistance={SEGMENT_DOOR_AUDIO_SETTINGS.distance}
@@ -405,7 +396,7 @@ const SegmentDoors = ({
             />
             <PositionalAudio
                 ref={closeAudioRef}
-                url="/sounds/zamknieciedrzwi.mp3"
+                url="/sounds/door-close.mp3"
                 distanceModel="exponential"
                 rolloffFactor={SEGMENT_DOOR_AUDIO_SETTINGS.rolloff}
                 refDistance={SEGMENT_DOOR_AUDIO_SETTINGS.distance}

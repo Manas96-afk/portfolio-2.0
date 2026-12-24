@@ -30,7 +30,6 @@ const SUBTITLES = {
     'DREAM GARAGE': 'Dream machines & automotive collection'
 };
 
-// Naturalny kafelek listwy: 1582x94px przy wysokości 0.15 → ~2.524 units szerokości
 const NATURAL_TILE_W = (1582 / 94) * 0.15;
 
 // Rooms rendered by a dedicated component (all others fall back to the generic shell)

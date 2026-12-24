@@ -11,8 +11,8 @@ import { CORRIDOR_PALETTE } from '../../../config/corridorPalette';
 
 // Global settings for entrance doors audio
 const ENTRANCE_DOOR_AUDIO_SETTINGS = {
-    hoverVolume: 2.0, // Volume for "uchyleniedrzwi" (hovering the door)
-    openVolume: 2.0,  // Volume for "otwarciedrzwi" (opening the door fully)
+    hoverVolume: 2.0, // Volume for door-creak (hovering the door)
+    openVolume: 2.0,  // Volume for door-open (opening the door fully)
     distance: 3,      // Reference distance for spatial audio before it starts dropping off
     rolloff: 2        // How fast the sound fades away (exponential)
 };
@@ -219,7 +219,7 @@ const Door = ({
             {/* SPATIAL AUDIO NODES (Attached slightly in front of the door) */}
             <PositionalAudio
                 ref={hoverAudioRef}
-                url="/sounds/uchyleniedrzwi.mp3"
+                url="/sounds/door-creak.mp3"
                 distanceModel="exponential"
                 rolloffFactor={ENTRANCE_DOOR_AUDIO_SETTINGS.rolloff}
                 refDistance={ENTRANCE_DOOR_AUDIO_SETTINGS.distance}
@@ -227,7 +227,7 @@ const Door = ({
             />
             <PositionalAudio
                 ref={openAudioRef}
-                url="/sounds/otwarciedrzwi.mp3"
+                url="/sounds/door-open.mp3"
                 distanceModel="exponential"
                 rolloffFactor={ENTRANCE_DOOR_AUDIO_SETTINGS.rolloff}
                 refDistance={ENTRANCE_DOOR_AUDIO_SETTINGS.distance}

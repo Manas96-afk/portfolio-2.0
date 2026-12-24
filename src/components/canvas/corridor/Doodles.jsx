@@ -181,7 +181,6 @@ const SketchElement = ({
     );
 };
 
-
 /**
  * Animated rotating star - hand-drawn style
  */

@@ -147,8 +147,6 @@ const AwardButton = ({ onClick, texture, paintedTexture, width, height, position
 const STORY_CYCLE_LENGTH = 160;
 
 // === TWARDA LINIA ZANIKANIA DLA MILESTONES (WORLD SPACE) ===
-// Pokój About jest na Z = -25, więc -25 to drzwi pokoju
-// -27 = 2 metry za drzwiami (w głąb pokoju) - musi matchować CORRIDOR_CLIP_Z w SkyChunk
 const MILESTONE_CORRIDOR_CLIP_Z = -8.0;
 
 const InfiniteSkyManager = ({ scrollProgressRef }) => {
@@ -279,7 +277,7 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
     // Calculate aspect ratio
     // LEGACY FIX: Use original dimensions (2816x1536) to prevent stretching
     const legacyAspectRatio = 2816 / 1536; 
-    const avatarWidth = 6; // Zwiększony rozmiar awatara na chmurce
+    const avatarWidth = 6;
     const avatarHeight = avatarWidth / legacyAspectRatio;
 
     // Animation: floating + spread apart when close
@@ -288,8 +286,6 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
 
         const time = state.clock.elapsedTime;
 
-        // === TWARDA LINIA CLIP (RĘCZNE OBLICZENIE WORLD Z) ===
-        // worldZ = pokój(-25) + scrollProgress + lokalna pozycja milestone
         const scrollProgress = scrollProgressRef?.current || 0;
         const worldZ = ROOM_Z + scrollProgress + z;
         groupRef.current.visible = worldZ < MILESTONE_CORRIDOR_CLIP_Z;
@@ -305,9 +301,8 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
         // Spread effect: starts at z = -25, full spread at z = -5
         // This makes elements spread BEFORE they reach the camera
         // === EDYTUJ TUTAJ (INTRO) ===
-        // Zwiększ różnicę między Start a End, żeby animacja była wolniejsza
-        const spreadStart = -70; // Startuje wcześniej
-        const spreadEnd = -50;   // Kończy później
+        const spreadStart = -70;
+        const spreadEnd = -50;
         let spreadFactor = 0;
 
         if (distanceZ > spreadStart && distanceZ < spreadEnd) {
@@ -812,7 +807,6 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
     useFrame((state) => {
         if (!groupRef.current) return;
 
-        // === TWARDA LINIA CLIP (RĘCZNE OBLICZENIE WORLD Z) ===
         const scrollProgress = scrollProgressRef?.current || 0;
         const worldZ = ROOM_Z + scrollProgress + z;
         groupRef.current.visible = worldZ < MILESTONE_CORRIDOR_CLIP_Z;
@@ -825,7 +819,7 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
 
         // Reveal effect (islands float up from below clouds)
         // === EDYTUJ TUTAJ (JOURNEY) ===
-        const revealStart = -100; // Wcześniejszy start
+        const revealStart = -100;
         const revealEnd = -20;
         let revealFactor = 0;
 
@@ -920,7 +914,6 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
  */
 
 // Balloon configuration: size category, texture path, position offset
-// === EDYTUJ WYSOKOŚĆ TUTAJ (zmień wartość 'y' dla każdego balona) ===
 const BALLOON_CONFIG = [
     // Large balloons (main skills) - front and center
     { texture: '/textures/about/aftereffectsbalon.webp', paintedTexture: '/textures/about/aftereffectsbalon_painted.webp', label: 'After Effects', size: 'large', x: -2.5, y: 2, z: 0.3, phase: 0 },
@@ -998,11 +991,9 @@ const SkillBalloon = ({ config, revealFactorRef, spreadFactorRef, timeRef }) => 
     const targetMagnet = useRef({ x: 0, y: 0 });
     const currentMagnet = useRef({ x: 0, y: 0 });
 
-    // === RESPONSYWNOŚĆ ===
-    // Na mobile (wąski viewport) balony są bliżej środka
-    const positionScale = isTouch ? 0.5 : 1; // Jak bardzo ściskamy pozycje na mobile
+    const positionScale = isTouch ? 0.5 : 1;
     const spreadScale = isTouch ? 0.4 : 1;   // Jak bardzo zmniejszamy spread na mobile
-    const sizeScale = isTouch ? 0.85 : 1;    // Trochę mniejsze balony na mobile
+    const sizeScale = isTouch ? 0.85 : 1;
 
     // Cursor handling
     useEffect(() => {
@@ -1066,7 +1057,7 @@ const SkillBalloon = ({ config, revealFactorRef, spreadFactorRef, timeRef }) => 
     // Animation update loop
     useFrame((state, delta) => {
         if (hovered && !isPopping) {
-            targetScale.current = 1.05; // lekkie powiększenie
+            targetScale.current = 1.05;
         } else {
             targetScale.current = 1.0;
             targetMagnet.current.x = 0;
@@ -1138,7 +1129,7 @@ const SkillBalloon = ({ config, revealFactorRef, spreadFactorRef, timeRef }) => 
     // Floating animation with unique phase — now computed inside useFrame
     // Moved from render body to avoid re-renders
 
-    // Bazowa pozycja X (skalowana na mobile)
+    // Base X position (scaled on mobile)
     const baseX = config.x * positionScale;
 
     // P2: Compute position/scale/rotation imperatively inside useFrame
@@ -1287,7 +1278,6 @@ const SkillsMilestone = ({ z, scrollProgressRef }) => {
     useFrame((state) => {
         if (!groupRef.current) return;
 
-        // === TWARDA LINIA CLIP (RĘCZNE OBLICZENIE WORLD Z) ===
         const scrollProgress = scrollProgressRef?.current || 0;
         const worldZ = ROOM_Z + scrollProgress + z;
         groupRef.current.visible = worldZ < MILESTONE_CORRIDOR_CLIP_Z;
@@ -1315,10 +1305,8 @@ const SkillsMilestone = ({ z, scrollProgressRef }) => {
         revealFactorRef.current = newRevealFactor;
 
         // === SPREAD EFFECT (EDYTUJ TUTAJ SKILLS SPREAD) ===
-        // Im bliżej kamery, tym bardziej balony się rozsuwają
-        // Większy zakres = dłuższa, bardziej widoczna animacja
-        const spreadStart = -70; // Kiedy animacja SIĘ ZACZYNA (Wcześniej)
-        const spreadEnd = -40;    // Kiedy animacja jest PEŁNA (Później)
+        const spreadStart = -70;
+        const spreadEnd = -40;
         let newSpreadFactor = 0;
 
         if (distanceZ > spreadStart && distanceZ < spreadEnd) {

@@ -25,7 +25,6 @@ export const AchievementsProvider = ({ children }) => {
             const saved = localStorage.getItem('manas_achievements');
             if (saved) {
                 const parsed = JSON.parse(saved);
-                // Wrzucamy do pule, ale ignorujemy 'corridor_enter' żeby tooltip wejściowy zawsze się pojawiał
                 const filtered = parsed.filter(id => id !== 'corridor_enter');
                 completedRef.current = [...filtered];
                 return filtered;

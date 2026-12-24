@@ -90,7 +90,6 @@ const DOOR_Z_SPAN = 4;
 // Angle of the wall relative to the corridor axis
 const WALL_ANGLE = Math.atan2(WALL_X_OUTER - WALL_X_INNER, DOOR_Z_SPAN);
 
-
 const CorridorSegment = ({
     segmentIndex = 0,
     onDoorEnter,
@@ -146,7 +145,6 @@ const CorridorSegment = ({
 
                 {/* Avatar - center */}
                 <Avatar position={[0, -0.61, -0.3]} />
-
 
                 {/* Doodles around avatar */}
                 <Doodles />

@@ -94,20 +94,18 @@ export const usePaintMaterial = (options = {}) => {
 
             vec3 revealDir = normalize(vec3(${dirX.toFixed(1)}, ${dirY.toFixed(1)}, ${dirZ.toFixed(1)}));
 
-            // Mapowanie postępu na odległość wzdłuż wektora
             float startDist = ${startDist.toFixed(1)}; 
             float endDist = ${endDist.toFixed(1)};
             float targetDist = mix(startDist, endDist, uPaintProgress);
             
-            // Odległość pixela wzdłuż wybranego kierunku (relative to room origin)
             float distFromPlane = targetDist - dot(localPos, revealDir);
             
-            // Szum — noise sampling axes configured per room
+            // Noise sampling axes configured per room
             float n = paintNoise(${noiseComponent1} * 2.0) * 2.0;
             float n2 = paintNoise(${noiseComponent2} * 8.0) * 0.5;
             float combinedNoise = n + n2;
 
-            // Modulacja granicy szumem
+            // Edge noise modulation
             float boundary = distFromPlane + combinedNoise;
 
             // Give a generous margin before discarding to allow a ragged edge

@@ -44,8 +44,6 @@ const GlobalOverlay = () => {
         }
     }, [overlayContent]);
 
-    // Wyłączamy "return null", żeby ciężkie filtry rozmycia i SVG były osadzone w DOM 
-    // i nie powodowały zacięć podczas pierwszego wywołania.
     // if (!isVisible && !overlayContent && !cachedContent) return null;
 
     // DUMMY RENDER MOCK - Pre-render the heaviest layout (certificate_grid) invisibly 
@@ -207,19 +205,18 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
     const transitionSpring = 'transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.8s ease';
     const transitionContent = 'all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)';
 
-    // --- KONFIGURACJA STYLU KARTKI (POZYCJA) ---
-    // Używamy % lub vw/vh dla fluid-responsywności.
+    // --- CARD STYLE CONFIGURATION (POSITION) ---
     const cardStyle = isMobile ? {
-        // MOBILE: Karta na dole
+        // MOBILE: Card at the bottom
         width: '90%',
         maxHeight: '60vh',
-        bottom: '10rem', // <--- FLUID: WPROWADZONE PRZEZ UZYTKOWNIKA
+        bottom: '10rem', // <--- FLUID: responsive bottom spacing
         left: '50%',
         transform: isOpen ? 'translate(-50%, 0) rotate(-1deg)' : 'translate(-50%, 120%) rotate(10deg)',
         opacity: isOpen ? 1 : 0,
         color: '#1a1a1a',
     } : {
-        // DESKTOP: Karta po prawej
+        // DESKTOP: Card on the right
         width: 'clamp(280px, 30vw, 450px)', // <--- FLUID
         right: 'clamp(2rem, 12vw, 20rem)', // <--- FLUID: scales with viewport
         top: '50%',
@@ -240,17 +237,15 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
         transitionDelay: isOpen ? `${delay}ms` : '0ms',
     });
 
-    // --- KONFIGURACJA MASKI (SPOTLIGHT - CZARNA DZIURA) ---
+    // --- MASK CONFIGURATION (SPOTLIGHT) ---
     const maskStyle = (content.layout === 'certificate_grid') ? {
         maskImage: 'none',
         WebkitMaskImage: 'none'
     } : isMobile ? {
-        // Mobile: Monitor jest na górze (50% szerokości, 25% wysokości od góry)
         maskImage: 'radial-gradient(circle at 50% 25%, transparent 0%, transparent 15%, black 40%)',
         WebkitMaskImage: 'radial-gradient(circle at 50% 25%, transparent 0%, transparent 15%, black 40%)'
     } : {
-        // Desktop: Monitor jest po lewej (31% szerokości od lewej, 50% wysokości)
-        // WPROWADZONE PRZEZ UZYTKOWNIKA 31%
+        // Desktop spotlight center offset (31% X)
         maskImage: 'radial-gradient(circle at 31% 50%, transparent 0%, transparent 12%, black 35%)',
         WebkitMaskImage: 'radial-gradient(circle at 31% 50%, transparent 0%, transparent 12%, black 35%)'
     };
@@ -280,8 +275,6 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                     left: 0,
                     width: '100%',
                     height: '100%',
-                    // Optymalizacja WebGL: Filtry są baaaardzo drogie podczas animacji
-                    // Trzymamy je na sztywno, a animujemy tylko przezroczystość (opacity)
                     backgroundColor: 'rgba(0,0,0,0.5)',
                     backdropFilter: 'blur(8px)',
                     WebkitBackdropFilter: 'blur(8px)',

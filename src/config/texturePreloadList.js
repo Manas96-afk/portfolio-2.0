@@ -305,7 +305,6 @@ export const PRELOAD_ALL = [
     ...IMAGE_ASSETS,
 ];
 
-
 // Textures loaded via useLoader(TextureLoader) - about, studio
 export const PRELOAD_LOADER = [
     ...ABOUT_TEXTURES,
@@ -317,14 +316,14 @@ export const PRELOAD_LOADER = [
 // any room doesn't stall while the ambient loop downloads and decodes.
 // Keep in sync with every url="/sounds/..." in src/components.
 export const POSITIONAL_AUDIO_LIST = [
-    '/sounds/uchyleniedrzwi.mp3',
-    '/sounds/otwarciedrzwi.mp3',
-    '/sounds/zamknieciedrzwi.mp3',
-    '/sounds/szummonitorow.mp3',
-    '/sounds/szummiasta.mp3',
+    '/sounds/door-creak.mp3',
+    '/sounds/door-open.mp3',
+    '/sounds/door-close.mp3',
+    '/sounds/monitor-hum.mp3',
+    '/sounds/city-ambience.mp3',
     '/sounds/papersound.mp3',
-    '/sounds/szummorza.mp3',
-    '/sounds/szumwiatru.mp3',
+    '/sounds/ocean-waves.mp3',
+    '/sounds/wind-ambience.mp3',
     '/sounds/baloonpoop.mp3',
 ];
 

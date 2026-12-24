@@ -127,7 +127,6 @@ const Experience = ({ isLoaded, onSceneReady, performanceTier }) => {
     // it conflicted with DoorSection's direct control and caused camera jumps.
     // The scrollEnabled/parallaxEnabled props already handle disabling scroll when in room.
 
-
     // Handle entrance complete
     const handleEntranceComplete = useCallback(() => {
         markEntered();

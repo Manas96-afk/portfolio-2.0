@@ -13,12 +13,10 @@ const CHUNK_LENGTH = 40;
 const CHUNK_WIDTH = 20;
 const CHUNK_HEIGHT = 12;
 
-// === TWARDA LINIA ZANIKANIA (WORLD SPACE) ===
-// Pokój About jest na Z = -25 (group position w AboutRoom.jsx)
-// Wszystko z world Z > CORRIDOR_CLIP_Z jest NATYCHMIAST niewidoczne
+// Hard clipping plane in world space (anything past Z > CORRIDOR_CLIP_Z is discarded)
 const CORRIDOR_CLIP_Z = -8.0;
 
-// Pozycja pokoju w world space (hardcoded, bo AboutRoom ma position=[0,0,-25])
+// Room Z position in world space (AboutRoom has position=[0,0,-25])
 const ROOM_Z = -25;
 
 // Available cloud textures
@@ -127,9 +125,6 @@ const Cloud = ({
 
         const time = state.clock.elapsedTime;
 
-        // === TWARDA LINIA CLIP (RĘCZNE OBLICZENIE WORLD Z) ===
-        // worldZ = pokój(-25) + scrollProgress + lokalna pozycja chmury
-        // NIE używamy getWorldPosition() bo useFrame dzieci odpala się PRZED rodzicem!
         const scrollProgress = scrollProgressRef?.current || 0;
         const cloudLocalZ = basePosition.current[2];
         const worldZ = ROOM_Z + scrollProgress + cloudLocalZ;
@@ -162,7 +157,6 @@ const Cloud = ({
         meshRef.current.position.y = basePosition.current[1] + driftY;
         meshRef.current.position.z = basePosition.current[2];
 
-        // Jeśli chmura jest za linią clipu → natychmiast niewidoczna
         if (materialRef.current) {
             materialRef.current.opacity = worldZ > CORRIDOR_CLIP_Z ? 0 : baseOpacity;
         }

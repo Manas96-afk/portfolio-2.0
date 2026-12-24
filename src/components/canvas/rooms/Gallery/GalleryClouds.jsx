@@ -34,21 +34,18 @@ const GalleryClouds = ({ count = 12, seed = 42, rotationOffset = [0, -Math.PI / 
             const z = -5 - random() * 30; // Depth variation
             const driftSpeed = 0.1 + random() * 0.15;
 
-            // Równomierny offset dla każdej chmury - rozłożone po całej szerokości
-            // Każda chmura startuje w innym miejscu na osi X
             const initialOffset = (i / count) * totalDistance + random() * 3;
 
-            // Oblicz początkową pozycję X jakby chmura już była w ruchu
             const initialX = startX - (initialOffset % (totalDistance + 10)) + 5;
 
             items.push({
                 id: i,
-                position: [initialX, y, z],  // Pozycja już przeliczona!
+                position: [initialX, y, z],
                 scale: 0.5 + random() * 1.2,
                 opacity: 0.4 + random() * 0.3,
                 textureIndex: Math.floor(random() * CLOUD_TEXTURES.length),
                 driftSpeed: driftSpeed,
-                initialOffset: initialOffset,  // Zapamiętaj offset do animacji
+                initialOffset: initialOffset,
             });
         }
 

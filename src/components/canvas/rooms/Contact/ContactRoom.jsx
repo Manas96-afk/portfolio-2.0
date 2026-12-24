@@ -23,41 +23,32 @@ const WAVE_LAYERS = 4;
 
 // ============================================
 // ⚙️ AUDIO SETTINGS - TWEAK HERE
-// Edytuj te wartości, aby zmienić głośność i zasięg słyszalności szumu morza
 // ============================================
 export const AUDIO_SETTINGS = {
     volume: 2,
-    distance: 2,           // Dystans, od którego dźwięk zaczyna cichnąć (refDistance)
-    rolloff: 1.2           // Szybkość cichnięcia (rolloffFactor)
+    distance: 2,
+    rolloff: 1.2
 };
 
 // ============================================
 // ⚙️ LATARNIA SETTINGS - TWEAK HERE
-// Edytuj te wartości, aby zmienić pozycję, obrót i wielkość latarni
 // ============================================
 export const LATARNIA_SETTINGS = {
-    // Pozycja: [lewo/prawo (X), góra/dół (Y), tył/przód (Z)]
     position: [-10, 5, -20],
 
-    // Rotacja: [przechył w przód/tył (X), obrót w lewo/prawo (Y), obrót na boki (Z)]
     rotation: [0, 0.1, 0],
 
-    // Wielkość: [szerokość, wysokość]
     scale: [4.49, 5] // Legacy ratio 1102/1225
 };
 
 // ============================================
 // ⚙️ STATEK SETTINGS - TWEAK HERE
-// Edytuj te wartości, aby zmienić pozycję, obrót i wielkość statku
 // ============================================
 export const STATEK_SETTINGS = {
-    // Pozycja: [lewo/prawo (X), góra/dół (Y), tył/przód (Z)]
     position: [0, 1.6, -15],
 
-    // Rotacja: [przechył w przód/tył (X), obrót w lewo/prawo (Y), obrót na boki (Z)]
     rotation: [0, -0.2, 0],
 
-    // Wielkość: [szerokość, wysokość]
     scale: [3.35, 1.3] // Legacy ratio 2525/978
 };
 
@@ -120,7 +111,6 @@ const ContactRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
     const latarniaTexture = useTexture("/textures/contact/latarnia.webp");
     // Load Statek Texture
     const statekTexture = useTexture("/textures/contact/statek.webp");
-
 
     // Configure texture repeating (1:1 scale)
     useEffect(() => {
@@ -335,8 +325,8 @@ const ContactRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
             statekRef.current.position.y = STATEK_SETTINGS.position[1] + Math.sin(time * bobSpeed) * bobAmplitude;
 
             // ⛵ Sailing left and right (X axis)
-            const sailSpeed = 0.04; // znacznie wolniejsze pływanie (było 0.15)
-            const sailAmplitude = 12; // mniejszy obszar pływania, by nie wyjeżdżał za ekran (było 25)
+            const sailSpeed = 0.04;
+            const sailAmplitude = 12;
             statekRef.current.position.x = STATEK_SETTINGS.position[0] + Math.sin(time * sailSpeed) * sailAmplitude;
 
             // 🔄 Add a slight tilt on the Z axis (roll)
@@ -362,7 +352,7 @@ const ContactRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
             {!isWarmup && (
                 <PositionalAudio
                     ref={audioRef}
-                    url="/sounds/szummorza.mp3"
+                    url="/sounds/ocean-waves.mp3"
                     distanceModel="exponential"
                     refDistance={AUDIO_SETTINGS.distance}
                     rolloffFactor={AUDIO_SETTINGS.rolloff}
@@ -450,7 +440,6 @@ const ContactRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
                 paintUniforms={uniformsData}
             />
 
-
             {/* 🏖️ DOCK / MOLO */}
             <mesh
                 position={[0, 0.05, 1.8]}
@@ -511,7 +500,6 @@ const ContactRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
                     }}
                 />
             </group>
-
 
         </group>
     );

@@ -171,8 +171,6 @@ const PaperTransition = () => {
         };
     }, [teleportPhase, startTeleportTransition, finishPaperOpen, play]);
 
-    // Zostawiamy komponent cały czas w DOM (bez "return null"), 
-    // żeby uniknąć laga pierwszego załadowania skomplikowanych ścieżek SVG.
     // if (!teleportPhase) return null;
 
     return (

@@ -121,27 +121,22 @@ const PaperMaterial = forwardRef(({ color = CORRIDOR_PALETTE.propCream, roughnes
             // regardless of which corridor segment (chunk) the room is in
             vec3 localPos = vWorldPositionColor - uRoomOrigin;
 
-            // dirX = -1.0 (głąb pokoju), dirZ = kąt (0.0 to prosto po osi X)
-            // Ustaw takie same wartości jak w usePaintMaterial.js dla spójności!
             float dirX = -1.0;
             float dirZ = 0.1; 
             vec3 revealDir = normalize(vec3(dirX, 0.0, dirZ));
 
-            // Mapowanie postępu na odległość wzdłuż wektora
             float startDist = -5.0; 
             float endDist = 55.0;
             float targetDist = mix(startDist, endDist, uPaintProgress);
             
-            // Odległość pixela wzdłuż wybranego kierunku (relative to room origin)
             float distFromPlane = targetDist - dot(localPos, revealDir);
             
-            // Szum (próbkowanie w płaszczyźnie prostopadłej do X, czyli YZ)
             // Use localPos for noise too so the pattern is consistent
             float n = revealNoise(localPos.yz * 2.0) * 2.0;
             float n2 = revealNoise(localPos.yz * 8.0) * 0.5;
             float combinedNoise = n + n2;
 
-            // Modulacja granicy szumem
+            // Edge noise modulation
             float boundary = distFromPlane + combinedNoise;
 
             // Give a generous margin before discarding to allow a ragged edge

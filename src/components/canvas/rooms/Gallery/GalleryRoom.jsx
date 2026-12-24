@@ -25,7 +25,6 @@ const DUMMY_TEX = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAA
 
 // ============================================
 // ⚙️ AUDIO SETTINGS - TWEAK HERE
-// Edytuj te wartości, aby zmienić głośność i zasięg słyszalności szumu miasta
 // ============================================
 export const AUDIO_SETTINGS = {
     volume: 0.6,
@@ -67,7 +66,6 @@ function shuffleArray(array, seed = 42) {
     return arr;
 }
 
-// Zmień te wartości aby dopasować proporcje ptaka (legacy ratio 1.41)
 const BIRD_WIDTH = 0.49;
 const BIRD_HEIGHT = 0.35;
 
@@ -467,7 +465,7 @@ const GalleryRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
             {!isWarmup && (
                 <PositionalAudio
                     ref={audioRef}
-                    url="/sounds/szummiasta.mp3"
+                    url="/sounds/city-ambience.mp3"
                     distanceModel="exponential"
                     refDistance={AUDIO_SETTINGS.distance}
                     rolloffFactor={AUDIO_SETTINGS.rolloff}
@@ -628,18 +626,16 @@ const FlyingBird = ({ texture }) => {
     const birdRef = useRef();
     const startX = -25;
     const endX = 25;
-    const speed = 2.5; // Zmniejszona prędkość lotu
+    const speed = 2.5;
 
-    // Zmienne do fizyki skoków
     const velocityY = useRef(0);
-    const gravity = -12.0; // Zmniejszona grawitacja dla większej płynności
+    const gravity = -12.0;
     const jumpStrength = 5.5; // Delikatniejszy skok
     const jumpInterval = useRef(0);
 
     useFrame((state, delta) => {
         if (!birdRef.current) return;
 
-        // Zabezpieczenie przed zbyt dużym powiększeniem delty (przy lagach)
         const safeDelta = Math.min(delta, 0.05);
 
         // Ruch w poziomie
@@ -657,33 +653,26 @@ const FlyingBird = ({ texture }) => {
         velocityY.current += gravity * safeDelta;
         birdRef.current.position.y += velocityY.current * safeDelta;
 
-        // Skakanie (płynniejsze i przewidywalne)
         jumpInterval.current -= safeDelta;
 
-        // Skok następuje po upływie czasu przewidzianego do następnego kliknięcia
         if (jumpInterval.current <= 0 || birdRef.current.position.y < 3.2) {
             velocityY.current = jumpStrength;
-            // Rzadsze, bardziej rytmiczne skoki (np. co pełną sekundę)
             jumpInterval.current = 0.9 + Math.random() * 0.3;
         }
 
-        // Ograniczenie dolne podłogi
         if (birdRef.current.position.y < 3.0) {
             birdRef.current.position.y = 3.0;
             velocityY.current = jumpStrength;
         }
 
-        // Ograniczenie górne sufitu
         if (birdRef.current.position.y > 6.5) {
             birdRef.current.position.y = 6.5;
             velocityY.current = 0;
         }
 
         // Rotacja ptaka
-        // W Flappy Bird ptak delikatnie opada dziobem w dół gdy spada, i kieruje wzrok do góry gdy skacze
         const targetRotationZ = THREE.MathUtils.clamp(velocityY.current * 0.05, -Math.PI / 6, Math.PI / 8);
 
-        // Bardzo płynne obracanie (lerp)
         birdRef.current.rotation.z = THREE.MathUtils.lerp(birdRef.current.rotation.z, targetRotationZ, safeDelta * 8);
     });
 
@@ -995,7 +984,6 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
             }
         }
 
-        // --- Zrównaj pozycję tekstu Z z animacją zaginania i falowania kartki (PRZÓD) ---
         if (textRef.current && materialRef.current) {
             const y = textRef.current.position.y;
             const uBend = materialRef.current.bend;
@@ -1008,12 +996,10 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
 
             textRef.current.position.z = bendAmount + flutter + 0.02;
 
-            // Obrót tekstu by przylegał do krzywizny (pochodna dz/dy)
             const dz_dy = 2.0 * y * uBend + 2.0 * Math.cos(uTime * 2.0 + y * 2.0) * totalWind * (1.0 + Math.abs(uBend * 3.0));
             textRef.current.rotation.x = Math.atan(dz_dy);
         }
 
-        // --- Zrównaj pozycję przycisku Z z animacją pleców (TYŁ) ---
         if (buttonGroupRef.current && materialRef.current) {
             const y = buttonGroupRef.current.position.y;
             const uBend = materialRef.current.bend;
@@ -1024,21 +1010,15 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
             const totalWind = 0.02 + uWindStrength;
             const flutter = Math.sin(uTime * 2.0 + y * 2.0) * totalWind * (1.0 + Math.abs(uBend * 3.0));
 
-            // PAMIĘTAJ! Cała płaszczyzna zgina się w przód (+Z względem rodzica).
-            // A że my jesteśmy PO ZEWNĘTRZNEJ stronie (z tyłu pleców), chcemy być ułamek za płaszczyzną, np -0.03
-            // Wcześniej omyłkowo odwróciłem znak całego równania ( -(bendAmount...) ), co odwróciło falowanie. Prawidłowo jest tak:
             buttonGroupRef.current.position.z = bendAmount + flutter - 0.03;
 
-            // Obrót przycisku by przylegał do krzywizny, będąc po przeciwnej stronie (dodatkowe odwrócenie o Pi)
             const dz_dy = 2.0 * y * uBend + 2.0 * Math.cos(uTime * 2.0 + y * 2.0) * totalWind * (1.0 + Math.abs(uBend * 3.0));
             buttonGroupRef.current.rotation.x = Math.PI + Math.atan(dz_dy);
 
-            // Hover animacja powiększania dla przycisku (napis się powiększa)
             const targetScale = btnHovered ? 1.08 : 1;
             buttonGroupRef.current.scale.lerp(_tempScale.set(targetScale, targetScale, 1), 0.15);
         }
 
-        // --- Zrównaj pozycję górnego opisu (PROJECT DETAILS) ---
         if (detailsGroupRef.current && materialRef.current) {
             const y = detailsGroupRef.current.position.y;
             const uBend = materialRef.current.bend;
@@ -1049,15 +1029,12 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
             const totalWind = 0.02 + uWindStrength;
             const flutter = Math.sin(uTime * 2.0 + y * 2.0) * totalWind * (1.0 + Math.abs(uBend * 3.0));
 
-            // Z tyłu (jak button)
             detailsGroupRef.current.position.z = bendAmount + flutter - 0.03;
 
-            // Obrót
             const dz_dy = 2.0 * y * uBend + 2.0 * Math.cos(uTime * 2.0 + y * 2.0) * totalWind * (1.0 + Math.abs(uBend * 3.0));
             detailsGroupRef.current.rotation.x = Math.PI + Math.atan(dz_dy);
         }
 
-        // --- Zrównaj pozycję sekcji Tech Stack ---
         if (techStackGroupRef.current && materialRef.current) {
             const y = techStackGroupRef.current.position.y;
             const uBend = materialRef.current.bend;
@@ -1200,13 +1177,13 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
                     />
                 </mesh>
 
-                {/* === PRZYCISK: OPEN NA PLECACH KARTKI === */}
+                {/* === BUTTON: OPEN ON BACK OF CARD === */}
                 <group
                     ref={buttonGroupRef}
                     position={[0, 0.75, 0]}
                     rotation={[Math.PI, 0, 0]}
                 >
-                    {/* Warstwa 1: Wizualna ramka przycisku (bez eventów) */}
+                    
                     <mesh>
                         <planeGeometry args={[1.2, 1.2 / 3.613]} />
                         <meshBasicMaterial color="#ffffff"
@@ -1216,7 +1193,7 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
                         />
                     </mesh>
 
-                    {/* Warstwa 2: Napis OPEN PROJECT (bez eventów) */}
+                    
                     <Text
                         ref={openTextRef}
                         position={[0, 0, 0.01]}
@@ -1230,7 +1207,7 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
                         OPEN PROJECT
                     </Text>
 
-                    {/* Warstwa 3: Niewidoczny hit-area pokrywający cały przycisk - łapie WSZYSTKIE eventy */}
+                    
                     <mesh
                         position={[0, 0, 0.02]}
                         onClick={(e) => {
@@ -1257,15 +1234,15 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
                     </mesh>
                 </group>
 
-                {/* === TEKST NA PLECACH KARTKI (PROJECT DETAILS) === */}
+                {/* === TEXT ON BACK OF CARD (PROJECT DETAILS) === */}
                 <group
                     ref={detailsGroupRef}
-                    position={[0, -0.5, 0]} // Miejsce u góry (gdy Y=0.75 to dół, to Y=-0.4 to góra)
+                    position={[0, -0.5, 0]}
                     rotation={[Math.PI, 0, 0]}
                 >
                     <Text
                         ref={detailsTextRef1}
-                        position={[0, 0.28, 0.01]} // Względem środka detailsGroupRef, wyżej
+                        position={[0, 0.28, 0.01]}
                         fontSize={0.10}
                         color="#1c1c1c"
                         font="/fonts/CabinSketch-Bold.ttf"
@@ -1278,13 +1255,13 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
 
                     <Text
                         ref={detailsTextRef2}
-                        position={[0, 0.2, 0.01]} // Poniżej nagłówka
+                        position={[0, 0.2, 0.01]}
                         fontSize={0.075}
                         color="#333333"
                         font="/fonts/CabinSketch-Bold.ttf"
                         anchorX="center"
                         anchorY="top"
-                        maxWidth={1.15} // Maksymalna szerokość zanim zacznie łamać linie
+                        maxWidth={1.15}
                         lineHeight={1.3}
                         textAlign="center"
                         fillOpacity={0} // Start hidden
@@ -1293,10 +1270,10 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
                     </Text>
                 </group>
 
-                {/* === SEKCJA TECH STACK NA PLECACH KARTKI === */}
+                {/* === TECH STACK SECTION ON BACK OF CARD === */}
                 <group
                     ref={techStackGroupRef}
-                    position={[0, 0.30, 0]} // Pomiędzy Project Details a przyciskiem Open Project
+                    position={[0, 0.30, 0]}
                     rotation={[Math.PI, 0, 0]}
                 >
                     <Text
@@ -1312,10 +1289,9 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
                         TECH STACK
                     </Text>
 
-                    {/* Kontener na loga układane poziomo */}
+                    
                     <group position={[0, -0.05, 0.01]}>
                         {project.techStack && project.techStack.map((logoPath, idx) => {
-                            // Rozstawienie kwadracików (4 sztuki wyśrodkowane)
                             const spacing = 0.30;
                             const startX = -((project.techStack.length - 1) * spacing) / 2;
                             const xPos = startX + (idx * spacing);
@@ -1327,19 +1303,7 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
                     </group>
                 </group>
 
-                {/* 
-                  === TEKST / TYTUŁY PROJEKTÓW ===
-                  Tu możesz łatwo dostosować wygląd każdego napisu.
-                  
-                  position: [X, Y, Z] 
-                  > X to lewo/prawo (0 to środek)
-                  > Y to góra/dół (np. 0.75 to góra kartki, -0.75 dół)
-                  > Z nie ruszać. Skrypt powyżej sam wylicza Z, żeby napis zginał się i przyklejał do fali kartki!
-                  
-                  fontSize: rozmiar fontu (domyślnie 0.15)
-                  color: kolor napisu
-                  font: opcjonalnie dajesz tu inną czcionkę z folderu /public/fonts/
-                */}
+                
                 <Text
                     ref={textRef}
                     position={[0, 0.71, 0.01]}
@@ -1368,7 +1332,6 @@ const ProjectCard = memo(forwardRef(({ index, total, project, clothespinTexture,
         </group>
     );
 }));
-
 
 // Component to handle the cropped right-side houses
 const RightSideHouses = ({ texture, baseWidth, baseHeight, cropAmount }) => {

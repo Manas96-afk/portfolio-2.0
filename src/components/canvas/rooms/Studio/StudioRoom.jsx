@@ -17,21 +17,18 @@ import { isTouchDevice } from '../../../../utils/deviceDetect';
 import { usePaintMaterial } from '../Gallery/usePaintMaterial';
 
 // ============================================
-// ⚙️ PAINT CONFIGURATION - TWEAK HERE (Skąd-Dokąd)
-// Edytuj te wartości, aby zmienić kierunek i zakres animacji wejścia
 // ============================================
 const STUDIO_PAINT_CONFIG = {
     dirX: 0.0,
-    dirY: -1.0,    // Kierunek: od góry (-1) do dołu
+    dirY: -1.0,
     dirZ: 0.0,
-    startDist: -10.0, // Początek fali
+    startDist: -10.0,
     endDist: 10.0,   // Koniec fali
-    noiseAxes: 'xz'  // Płaszczyzna szumu
+    noiseAxes: 'xz'
 };
 
 // ============================================
 // ⚙️ AUDIO SETTINGS - TWEAK HERE
-// Edytuj te wartości, aby zmienić głośność i zasięg słyszalności szumu monitorów
 // ============================================
 export const AUDIO_SETTINGS = {
     volume: 1,
@@ -75,7 +72,6 @@ const StudioRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
     const responsiveParams = useMemo(() => {
         const isMobile = size.width < 768; // Standard mobile breakpoint
         const isTablet = size.width < 1024 && size.width >= 768;
-
 
         return {
             zoomDistance: isMobile ? 2 : isTablet ? 3 : CAMERA_ZOOM_DISTANCE,
@@ -420,7 +416,6 @@ const StudioRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
         // Final target = current + shortest delta
         const finalRotation = towerRef.current.rotation.y + delta;
 
-
         // STEP 1: Animate tower rotation
         gsap.to(towerRef.current.rotation, {
             y: finalRotation,
@@ -463,7 +458,6 @@ const StudioRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
                 const targetX = camera.position.x + forward.x * zoomDist + right.x * panRight;
                 const targetZ = camera.position.z + forward.z * zoomDist + right.z * panRight;
                 const targetY = monitorWorldY - panDown; // Pan down moves camera down = monitor at top
-
 
                 gsap.to(camera.position, {
                     x: targetX,
@@ -569,7 +563,7 @@ const StudioRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
             {!isWarmup && (
                 <PositionalAudio
                     ref={audioRef}
-                    url="/sounds/szummonitorow.mp3"
+                    url="/sounds/monitor-hum.mp3"
                     distanceModel="exponential"
                     refDistance={AUDIO_SETTINGS.distance}
                     rolloffFactor={AUDIO_SETTINGS.rolloff}

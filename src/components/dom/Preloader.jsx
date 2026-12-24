@@ -202,7 +202,6 @@ const Preloader = ({ onComplete, ready }) => {
     return `polygon(${poly.slice(0, -2)})`;
   }, [tearPoints]);
 
-
   // ----------------------------------------
   // SMOOTH LOADING LOGIC
   // ----------------------------------------
@@ -286,7 +285,6 @@ const Preloader = ({ onComplete, ready }) => {
     });
 
   }, [targetProgress]);
-
 
   // ----------------------------------------
   // EXIT SEQUENCE

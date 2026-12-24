@@ -28,7 +28,6 @@ const ROOM_NAMES = {
 const ScreenReaderOverlay = () => {
     const { hasEntered, isInRoom, currentRoom, teleportTo, requestExit } = useScene();
     
-    // Pobieranie danych do wygenerowania niewidocznego HTML-a dla SEO / robotów
     const projects = useGalleryProjects();
     const studio = useStudioContent();
     const awards = useAwards();
